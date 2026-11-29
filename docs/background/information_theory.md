@@ -13,6 +13,16 @@ Welcome to the background for the course! Most of the cost functions used to tra
 
 ## Information Content
 
+````{sidebar} (Optional) The Shape of the Logarithm
+This note shows why $-\log(p_i)$ is never negative and grows as $p_i$ shrinks.
+
+```{figure} ../_static/img/information_theory/log.svg
+:alt: The curve of log x, which crosses zero at x equals 1 and falls toward minus infinity as x approaches 0.
+```
+
+The curve $\log x$ passes through $(1, 0)$, is negative for $0 < x < 1$, and falls toward $-\infty$ as $x \to 0$. A probability lies in $(0, 1]$, so $-\log(p_i) \geq 0$, with equality only at $p_i = 1$.
+````
+
 Given a random variable $X$ and a possible outcome $x_i$ with probability $p_X(x_i) = p_i$, the **information content** of that outcome, also called its **self-information** or **surprisal**, is
 
 $$
