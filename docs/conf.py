@@ -54,6 +54,7 @@ html_favicon = "_static/img/aub-faf-icon.png"
 html_baseurl = f"https://{github_user.lower()}.github.io/{github_repo}/"
 html_show_sourcelink = False
 html_copy_source = False
+html_scaled_image_link = False
 html_context = {
     "display_github": True,
     "github_user": github_user,
