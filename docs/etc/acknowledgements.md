@@ -11,8 +11,8 @@ The site is built with Sphinx, the Read the Docs theme, and MyST. Its figures ar
 **Authors**
 
 ```{image} ../_static/img/authors/authors.png
-:alt: Circular portrait photos with names and roles. From left to right, Ammar Mohanna, AUB–FAF Manager; Mohamad Zbeeb, Main Author; and Mohamad Bazzi, Main Author.
+:alt: Circular portrait photos with names and roles. From left to right, Ammar Mohanna, AUB–FAF Manager; Mohamad Zbeeb, Lead Author; Mohamad Bazzi, Lead Author; and Mohammad Hussein Karnib, Author.
 :width: 100%
 ```
 
-Spinning Up in Deep Learning is written by Mohamad Zbeeb and Mohamad Bazzi, as part of AUB Frontier AI Fellows, managed by Ammar Mohanna.
+Spinning Up in Deep Learning is written by Mohamad Zbeeb and Mohamad Bazzi, the lead authors, with Mohammad Hussein Karnib, as part of AUB Frontier AI Fellows, managed by Ammar Mohanna.

@@ -9,8 +9,9 @@ from style import INK, plt, setup
 OUT = pathlib.Path(__file__).resolve().parents[2] / "docs" / "_static" / "img" / "authors"
 PEOPLE = [
     ("ammar_mohanna", "Ammar Mohanna", "AUB–FAF Manager", (150, 80, 1450, 1380)),
-    ("mohamad_zbeeb", "Mohamad Zbeeb", "Main Author", (100, 60, 700, 660)),
-    ("mohamad_bazzi", "Mohamad Bazzi", "Main Author", (56, 20, 456, 420)),
+    ("mohamad_zbeeb", "Mohamad Zbeeb", "Lead Author", (100, 60, 700, 660)),
+    ("mohamad_bazzi", "Mohamad Bazzi", "Lead Author", (56, 20, 456, 420)),
+    ("mohammad_hussein_karnib", "Mohammad Hussein Karnib", "Author", (230, 225, 750, 745)),
 ]
 
 
@@ -28,11 +29,15 @@ def main(sources):
     setup()
     OUT.mkdir(parents=True, exist_ok=True)
     images = []
-    for (slug, name, role, box), src in zip(PEOPLE, sources):
-        img = portrait(src, box)
-        img.save(OUT / f"{slug}.png")
+    for i, (slug, name, role, box) in enumerate(PEOPLE):
+        src = sources[i] if i < len(sources) and sources[i] != "-" else None
+        if src:
+            img = portrait(src, box)
+            img.save(OUT / f"{slug}.png")
+        else:
+            img = Image.open(OUT / f"{slug}.png")
         images.append((img, name, role))
-    fig, axes = plt.subplots(1, 3, figsize=(10.5, 4.6))
+    fig, axes = plt.subplots(1, len(PEOPLE), figsize=(3.5 * len(PEOPLE), 4.6))
     for ax, (img, name, role) in zip(axes, images):
         ax.imshow(img)
         ax.set_xlim(-10, 610)
@@ -45,4 +50,4 @@ def main(sources):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:4])
+    main(sys.argv[1:])
