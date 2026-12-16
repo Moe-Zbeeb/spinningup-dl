@@ -9,7 +9,7 @@ from style import INK, plt, setup
 OUT = pathlib.Path(__file__).resolve().parents[2] / "docs" / "_static" / "img" / "authors"
 PEOPLE = [
     ("ammar_mohanna", "Ammar Mohanna", "AUB–FAF Manager", (150, 80, 1450, 1380)),
-    ("mohamad_zbeeb", "Mohamad Zbeeb", "Lead Author", (100, 60, 700, 660)),
+    ("mohamad_zbeeb", "Mohamad Zbib", "Lead Author", (100, 60, 700, 660)),
     ("mohamad_bazzi", "Mohamad Bazzi", "Lead Author", (56, 20, 456, 420)),
     ("mohammad_hussein_karnib", "Mohammad Hussein Karnib", "Author", (230, 225, 750, 745)),
 ]
