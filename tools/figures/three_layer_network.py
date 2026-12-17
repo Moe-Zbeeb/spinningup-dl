@@ -1,6 +1,6 @@
 import math, sys
 W, H = 860, 470
-INK, EDGE = "#404452", "#8e8ea0"
+INK, EDGE = "#23231f", "#595950"
 R = 36
 FONT = "'STIX Two Text','Latin Modern Roman','Times New Roman',Times,serif"
 cols = {"x": 70, 1: 270, 2: 490, 3: 680, "y": 800}

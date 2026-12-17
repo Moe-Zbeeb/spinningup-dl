@@ -5,12 +5,12 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from style import BLUE, GRAY, GREEN, INK, MAROON, ORANGE, plt, save, setup, tidy
+from style import BLUE, GRAY, GREEN, INK, PURPLE, ORANGE, plt, save, setup, tidy
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parents[1] / "docs" / "_static" / "img" / "convnets"
-FONT = "Lato, Helvetica Neue, Helvetica, Arial, sans-serif"
-LIGHT = "#eef6fb"
+FONT = "CMU Serif, Latin Modern Roman, Times New Roman, Times, serif"
+LIGHT = "#e3edf6"
 
 
 def conv2d(image, kernel):
@@ -39,7 +39,7 @@ def draw_grid(ax, values, x0, y0, cell=1.0, cmap="Greys_r", vmin=None, vmax=None
             ax.text(x0 + (j + 0.5) * cell, y0 - (i + 0.5) * cell, fmt.format(v), ha="center", va="center", fontsize=fontsize, color="#ffffff" if lum < 0.5 else "#000000")
     if highlight is not None:
         r, c, h, w = highlight
-        ax.add_patch(plt.Rectangle((x0 + c * cell, y0 - (r + h) * cell), w * cell, h * cell, fill=False, edgecolor=MAROON, lw=2.6))
+        ax.add_patch(plt.Rectangle((x0 + c * cell, y0 - (r + h) * cell), w * cell, h * cell, fill=False, edgecolor=PURPLE, lw=2.6))
 
 
 def conv_example():
@@ -95,9 +95,9 @@ def padding_stride():
     for i in range(n + 2 * p):
         for j in range(n + 2 * p):
             pad = i < p or j < p or i >= n + p or j >= n + p
-            ax.add_patch(plt.Rectangle((j, -i - 1), 1, 1, facecolor="#e4e4e8" if pad else LIGHT, edgecolor="#ffffff", lw=1.5))
+            ax.add_patch(plt.Rectangle((j, -i - 1), 1, 1, facecolor="#d9d8cf" if pad else LIGHT, edgecolor="#ffffff", lw=1.5))
             ax.text(j + 0.5, -i - 0.5, "0" if pad else "", ha="center", va="center", fontsize=11, color=GRAY)
-    ax.add_patch(plt.Rectangle((0, -3), 3, 3, fill=False, edgecolor=MAROON, lw=2.8))
+    ax.add_patch(plt.Rectangle((0, -3), 3, 3, fill=False, edgecolor=PURPLE, lw=2.8))
     ax.set_title("Padding p = 1: a 5 × 5 image becomes 7 × 7", fontsize=14, fontweight="bold", color="#000000")
     ax.text(3.5, -7.8, "a 3 × 3 filter now fits in 5 × 5 positions,\nso the output stays 5 × 5", ha="center", fontsize=12)
     ax = axes[1]
@@ -105,7 +105,7 @@ def padding_stride():
     for i in range(n):
         for j in range(n):
             ax.add_patch(plt.Rectangle((j, -i - 1), 1, 1, facecolor=LIGHT, edgecolor="#ffffff", lw=1.5))
-    for (r, c), color, ls in (((0, 0), MAROON, "-"), ((0, 2), ORANGE, "--"), ((0, 4), GREEN, ":")):
+    for (r, c), color, ls in (((0, 0), PURPLE, "-"), ((0, 2), ORANGE, "--"), ((0, 4), GREEN, ":")):
         ax.add_patch(plt.Rectangle((c + 0.06, -r - 3 + 0.06), 2.88, 2.88, fill=False, edgecolor=color, lw=2.6, ls=ls))
     ax.set_title("Stride s = 2: the filter jumps 2 pixels", fontsize=14, fontweight="bold", color="#000000")
     ax.text(3.5, -7.8, "on a 7 × 7 image a 3 × 3 filter fits\n3 times per row, so the output is 3 × 3", ha="center", fontsize=12)
@@ -135,15 +135,15 @@ def conv_volume():
     fig, ax = plt.subplots(figsize=(11, 4.2))
     cuboid(ax, 0, 0, 3.0, 3.0, 1.6, label="input 6 × 6 × 3")
     ax.text(4.6, 1.5, r"$\ast$", fontsize=26, ha="center", va="center")
-    cuboid(ax, 5.3, 1.9, 1.5, 1.5, 1.6, face="#fbeef2", edge=MAROON, below=None, label="filter 1: 3 × 3 × 3")
-    cuboid(ax, 5.3, -0.9, 1.5, 1.5, 1.6, face="#fdf0e4", edge=ORANGE, label=None, below="filter 2: 3 × 3 × 3")
+    cuboid(ax, 5.3, 1.9, 1.5, 1.5, 1.6, face="#e8d8ef", edge=PURPLE, below=None, label="filter 1: 3 × 3 × 3")
+    cuboid(ax, 5.3, -0.9, 1.5, 1.5, 1.6, face="#f6ecdb", edge=ORANGE, label=None, below="filter 2: 3 × 3 × 3")
     ax.text(8.9, 1.5, "=", fontsize=26, ha="center", va="center")
-    ax.add_patch(plt.Rectangle((9.7, 1.7), 2, 2, facecolor="#fbeef2", edgecolor=MAROON, lw=1.3))
-    ax.add_patch(plt.Rectangle((9.7, -0.7), 2, 2, facecolor="#fdf0e4", edgecolor=ORANGE, lw=1.3))
+    ax.add_patch(plt.Rectangle((9.7, 1.7), 2, 2, facecolor="#e8d8ef", edgecolor=PURPLE, lw=1.3))
+    ax.add_patch(plt.Rectangle((9.7, -0.7), 2, 2, facecolor="#f6ecdb", edgecolor=ORANGE, lw=1.3))
     ax.text(10.7, 4.0, "two 4 × 4 outputs", ha="center", fontsize=12)
     ax.annotate("", xy=(13.4, 1.5), xytext=(12.2, 1.5), arrowprops=dict(arrowstyle="->", color=INK, lw=1.6))
     ax.text(12.8, 1.9, "stack", ha="center", fontsize=12)
-    cuboid(ax, 13.8, 0.5, 2.0, 2.0, 0.9, face="#f4eff2", label="output 4 × 4 × 2")
+    cuboid(ax, 13.8, 0.5, 2.0, 2.0, 0.9, face="#ece7f0", label="output 4 × 4 × 2")
     ax.set_xlim(-0.3, 17.2)
     ax.set_ylim(-1.8, 5)
     ax.set_aspect("equal")
@@ -155,7 +155,7 @@ def pooling():
     x = np.array([[1, 3, 2, 1], [2, 9, 1, 1], [1, 3, 2, 3], [5, 6, 1, 2]], dtype=float)
     mx = x.reshape(2, 2, 2, 2).max(axis=(1, 3))
     av = x.reshape(2, 2, 2, 2).mean(axis=(1, 3))
-    colors = [["#d8ebf7", "#fbe3ea"], ["#fde7d4", "#d9f2ea"]]
+    colors = [["#d8ebf7", "#dfc9e8"], ["#fde7d4", "#d9f2ea"]]
     fig, ax = plt.subplots(figsize=(11, 3.6))
     for i in range(4):
         for j in range(4):
@@ -202,7 +202,7 @@ def lenet_like():
 def resnet_depth():
     data = json.loads((HERE / "data" / "convnets_resnet_experiment.json").read_text())
     fig, ax = plt.subplots(figsize=(7.4, 4))
-    ax.plot(data["depths"], data["plain"], color=MAROON, lw=2.4, marker="o", label="plain network")
+    ax.plot(data["depths"], data["plain"], color=PURPLE, lw=2.4, marker="o", label="plain network")
     ax.plot(data["depths"], data["residual"], color=BLUE, lw=2.4, marker="o", label="residual network")
     ax.axhline(np.log(2), color=GRAY, lw=1.2, ls=(0, (4, 3)))
     ax.text(102, np.log(2) + 0.02, "chance level", ha="right", fontsize=12, color=INK)
@@ -223,7 +223,7 @@ def svg_box(x, y, w, h, text, fill=LIGHT, stroke=INK, size=15, bold=False):
     out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>']
     for k, line in enumerate(lines):
         ty = y + h / 2 + (k - (len(lines) - 1) / 2) * (size + 3) + size * 0.35
-        out.append(f'<text x="{x + w / 2}" y="{ty:.1f}" font-family="{FONT}" font-size="{size}"{weight} fill="#000" text-anchor="middle">{line}</text>')
+        out.append(f'<text x="{x + w / 2}" y="{ty:.1f}" font-family="{FONT}" font-size="{size}"{weight} fill="{INK}" text-anchor="middle">{line}</text>')
     return out
 
 
@@ -250,14 +250,14 @@ def resnet_block():
     body += svg_box(150, 95, 140, 46, "linear + ReLU")
     body += svg_box(340, 95, 90, 46, "a[l+1]", fill="#ffffff")
     body += svg_box(480, 95, 120, 46, "linear")
-    body += svg_box(650, 95, 60, 46, "+", fill="#fbeef2", stroke=MAROON, size=22, bold=True)
+    body += svg_box(650, 95, 60, 46, "+", fill="#e8d8ef", stroke=PURPLE, size=22, bold=True)
     body += svg_box(760, 95, 80, 46, "ReLU")
     body += svg_box(890, 95, 100, 46, "a[l+2]", fill="#ffffff")
     for x1, x2 in ((100, 150), (290, 340), (430, 480), (600, 650), (710, 760), (840, 890)):
         body += svg_arrow(x1, 118, x2, 118)
-    body.append(f'<path d="M55 95 C55 20, 680 20, 680 88" fill="none" stroke="{MAROON}" stroke-width="2.4"/>')
-    body.append(f'<path d="M674 80 L680 92 L686 80 z" fill="{MAROON}"/>')
-    body.append(f'<text x="500" y="196" font-family="{FONT}" font-size="16" font-weight="700" fill="{MAROON}" text-anchor="middle">shortcut: a[l] skips ahead and is added before the last ReLU</text>')
+    body.append(f'<path d="M55 95 C55 20, 680 20, 680 88" fill="none" stroke="{PURPLE}" stroke-width="2.4"/>')
+    body.append(f'<path d="M674 80 L680 92 L686 80 z" fill="{PURPLE}"/>')
+    body.append(f'<text x="500" y="196" font-family="{FONT}" font-size="16" font-weight="700" fill="{PURPLE}" text-anchor="middle">shortcut: a[l] skips ahead and is added before the last ReLU</text>')
     body.append(f'<text x="540" y="162" font-family="{FONT}" font-size="14" fill="{INK}" text-anchor="middle">z[l+2]</text>')
     svg_doc(OUT / "resnet_block.svg", 1000, 210, "A residual block",
             "The activation a of layer l passes through a linear layer and ReLU, then another linear layer, and the result is added to a of layer l carried along a shortcut, before a final ReLU produces a of layer l plus 2.", body)
@@ -270,12 +270,12 @@ def bottleneck():
     ax.annotate("", xy=(6.3, 1.1), xytext=(4.4, 1.1), arrowprops=dict(arrowstyle="->", color=INK, lw=1.6))
     ax.text(5.35, 1.5, "conv 5 × 5,\n32 filters", ha="center", fontsize=12)
     cuboid(ax, 6.6, 0, 2.2, 2.2, 0.7, label="28 × 28 × 32")
-    ax.text(10.5, 1.1, "120.4 million\nmultiplications", fontsize=14, va="center", color=MAROON, fontweight="bold")
+    ax.text(10.5, 1.1, "120.4 million\nmultiplications", fontsize=14, va="center", color=PURPLE, fontweight="bold")
     ax = axes[1]
     cuboid(ax, 0, 0, 2.2, 2.2, 3.0, label="28 × 28 × 192")
     ax.annotate("", xy=(6.3, 1.1), xytext=(4.4, 1.1), arrowprops=dict(arrowstyle="->", color=INK, lw=1.6))
     ax.text(5.35, 1.5, "conv 1 × 1,\n16 filters", ha="center", fontsize=12)
-    cuboid(ax, 6.6, 0, 2.2, 2.2, 0.45, face="#fbeef2", edge=MAROON, label="28 × 28 × 16")
+    cuboid(ax, 6.6, 0, 2.2, 2.2, 0.45, face="#e8d8ef", edge=PURPLE, label="28 × 28 × 16")
     ax.annotate("", xy=(11.4, 1.1), xytext=(9.5, 1.1), arrowprops=dict(arrowstyle="->", color=INK, lw=1.6))
     ax.text(10.45, 1.5, "conv 5 × 5,\n32 filters", ha="center", fontsize=12)
     cuboid(ax, 11.7, 0, 2.2, 2.2, 0.7, label="28 × 28 × 32")
@@ -294,8 +294,8 @@ def bottleneck():
 def inception_module():
     body = []
     body += svg_box(10, 170, 150, 60, "previous\nactivation\n28 × 28 × 192", fill="#ffffff", size=14)
-    rows = [(30, [("1 × 1 conv, 64", LIGHT)]), (120, [("1 × 1 conv, 96", "#fbeef2"), ("3 × 3 conv, 128", LIGHT)]),
-            (210, [("1 × 1 conv, 16", "#fbeef2"), ("5 × 5 conv, 32", LIGHT)]), (300, [("3 × 3 max pool,\nsame", "#f4f4f6"), ("1 × 1 conv, 32", "#fbeef2")])]
+    rows = [(30, [("1 × 1 conv, 64", LIGHT)]), (120, [("1 × 1 conv, 96", "#e8d8ef"), ("3 × 3 conv, 128", LIGHT)]),
+            (210, [("1 × 1 conv, 16", "#e8d8ef"), ("5 × 5 conv, 32", LIGHT)]), (300, [("3 × 3 max pool,\nsame", "#efeee5"), ("1 × 1 conv, 32", "#e8d8ef")])]
     for y, boxes in rows:
         body += svg_arrow(160, 200, 235, y + 23)
         if len(boxes) == 1:
@@ -309,7 +309,7 @@ def inception_module():
     body += svg_box(660, 170, 150, 60, "concatenate\nchannels", fill="#ffffff", size=14, bold=True)
     body += svg_arrow(810, 200, 850, 200)
     body += svg_box(850, 170, 140, 60, "28 × 28 × 256", fill="#ffffff", size=14)
-    body.append(f'<text x="500" y="378" font-family="{FONT}" font-size="14" fill="{MAROON}" text-anchor="middle">red: 1 × 1 convolutions that shrink the number of channels</text>')
+    body.append(f'<text x="500" y="378" font-family="{FONT}" font-size="14" fill="{PURPLE}" text-anchor="middle">purple: 1 × 1 convolutions that shrink the number of channels</text>')
     svg_doc(OUT / "inception_module.svg", 1000, 390, "An inception module",
             "The previous activation feeds four parallel branches: a 1 by 1 convolution; a 1 by 1 convolution followed by a 3 by 3 convolution; a 1 by 1 convolution followed by a 5 by 5 convolution; and a 3 by 3 max pool followed by a 1 by 1 convolution. Their outputs are concatenated along the channels.", body)
 
@@ -370,7 +370,7 @@ def data_spectrum():
     for x, name in ((2.2, "object\ndetection"), (5.0, "image\nrecognition"), (7.8, "speech\nrecognition")):
         ax.plot(x, 0, "o", color=BLUE, ms=10)
         ax.text(x, 0.35, name, ha="center", va="bottom", fontsize=13)
-    ax.text(0, -0.45, "little data:\nmore hand-engineering,\nspecialized architectures", ha="left", va="top", fontsize=12, color=MAROON)
+    ax.text(0, -0.45, "little data:\nmore hand-engineering,\nspecialized architectures", ha="left", va="top", fontsize=12, color=PURPLE)
     ax.text(10, -0.45, "lots of data:\nsimpler algorithms,\nless hand-engineering", ha="right", va="top", fontsize=12, color=BLUE)
     ax.set_xlim(-0.2, 10.2)
     ax.set_ylim(-1.7, 1.4)
@@ -384,9 +384,9 @@ def localization():
     ax = axes[0]
     ax.imshow(img, extent=(0, 1, 1, 0))
     x0, y0, x1, y1 = 18 / 128, 38 / 128, 103 / 128, 100 / 128
-    ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, edgecolor=MAROON, lw=2.6))
+    ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, edgecolor=PURPLE, lw=2.6))
     bx, by = (x0 + x1) / 2, (y0 + y1) / 2
-    ax.plot(bx, by, "o", color=MAROON, ms=7)
+    ax.plot(bx, by, "o", color=PURPLE, ms=7)
     ax.annotate("", xy=(x1, y1 + 0.06), xytext=(x0, y1 + 0.06), arrowprops=dict(arrowstyle="<->", color=INK))
     ax.text(bx, y1 + 0.09, f"$b_w = {x1 - x0:.2f}$", ha="center", va="top", fontsize=12)
     ax.annotate("", xy=(x1 + 0.05, y1), xytext=(x1 + 0.05, y0), arrowprops=dict(arrowstyle="<->", color=INK))
@@ -408,8 +408,8 @@ def localization():
     ax.plot([0.28, 0.44], [0.3, 0.28], color=INK, lw=2)
     ax.plot([0.56, 0.72], [0.28, 0.3], color=INK, lw=2)
     for k, (x, y) in enumerate(pts, start=1):
-        ax.plot(x, y, "o", color=MAROON, ms=8)
-        ax.text(x + 0.015, y - 0.02, str(k), fontsize=10, color=MAROON)
+        ax.plot(x, y, "o", color=PURPLE, ms=8)
+        ax.text(x + 0.015, y - 0.02, str(k), fontsize=10, color=PURPLE)
     ax.set_xlim(0.1, 0.9)
     ax.set_ylim(1.0, 0.0)
     ax.set_aspect("equal")
@@ -426,7 +426,7 @@ def sliding_windows():
     for i in range(n):
         for j in range(n):
             ax.add_patch(plt.Rectangle((j * 0.3, -(i + 1) * 0.3), 0.3, 0.3, facecolor=LIGHT, edgecolor="#ffffff", lw=0.8))
-    wins = [((0, 0), MAROON, "-"), ((0, 2), ORANGE, "--"), ((2, 0), GREEN, "-."), ((2, 2), BLUE, ":")]
+    wins = [((0, 0), PURPLE, "-"), ((0, 2), ORANGE, "--"), ((2, 0), GREEN, "-."), ((2, 2), BLUE, ":")]
     for (r, c), color, ls in wins:
         off = 0.04 * (r + c) / 2
         ax.add_patch(plt.Rectangle((c * 0.3 + off, -(r + 14) * 0.3 - off), 14 * 0.3, 14 * 0.3, fill=False, edgecolor=color, lw=2.4, ls=ls))
@@ -452,9 +452,9 @@ def yolo_grid():
         ax.axhline(k, color="#ffffff", lw=2)
     x0, y0, x1, y1 = 18 / 128 * 3, 38 / 128 * 3, 103 / 128 * 3, 100 / 128 * 3
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, edgecolor=MAROON, lw=2.6))
-    ax.add_patch(plt.Rectangle((1, 1), 1, 1, facecolor=MAROON, alpha=0.18, edgecolor=MAROON, lw=2.4))
-    ax.plot(cx, cy, "o", color=MAROON, ms=8)
+    ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, edgecolor=PURPLE, lw=2.6))
+    ax.add_patch(plt.Rectangle((1, 1), 1, 1, facecolor=PURPLE, alpha=0.18, edgecolor=PURPLE, lw=2.4))
+    ax.plot(cx, cy, "o", color=PURPLE, ms=8)
     ax.text(1.04, 1.12, "this cell holds\nthe box's center", fontsize=11, color="#000000", va="top")
     ax.text(0.05, 2.95, f"cell-relative: $b_x = {cx - 1:.2f}$, $b_y = {cy - 1:.2f}$, $b_w = {x1 - x0:.2f}$, $b_h = {y1 - y0:.2f}$", fontsize=11, color="#000000", va="bottom",
             bbox=dict(facecolor="#ffffff", edgecolor="none", alpha=0.85))
@@ -470,7 +470,7 @@ def iou_figure():
     fig, ax = plt.subplots(figsize=(6.4, 4.6))
     ax.add_patch(plt.Rectangle((a[0], a[1]), a[2] - a[0], a[3] - a[1], facecolor=BLUE, alpha=0.18, edgecolor=BLUE, lw=2.4))
     ax.add_patch(plt.Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], facecolor=ORANGE, alpha=0.18, edgecolor=ORANGE, lw=2.4))
-    ax.add_patch(plt.Rectangle((3, 2), 2, 2, facecolor=MAROON, alpha=0.55, edgecolor=MAROON, lw=2))
+    ax.add_patch(plt.Rectangle((3, 2), 2, 2, facecolor=PURPLE, alpha=0.55, edgecolor=PURPLE, lw=2))
     ax.text(1.2, 3.6, "prediction\narea 12", fontsize=12, color=BLUE, va="top")
     ax.text(5.2, 5.6, "ground truth\narea 16", fontsize=12, color=ORANGE, va="top")
     ax.text(4, 3, "4", fontsize=14, color="#ffffff", ha="center", va="center", fontweight="bold")
@@ -504,7 +504,7 @@ def nms_figure():
         stagger = {0: 0, 1: 1, 2: 2, 3: 0, 4: 1, 5: 0}
         for i in show:
             b = boxes[i]
-            color = MAROON if i in kept else GRAY
+            color = PURPLE if i in kept else GRAY
             ax.add_patch(plt.Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fill=False, edgecolor=color, lw=2.2 if i in kept else 1.6))
             if i == 5:
                 ax.text(b[0], b[3] + 6, f"{scores[i]:.2f}", fontsize=11, color=color)
@@ -532,7 +532,7 @@ def anchor_boxes():
     ax.set_ylim(0, 3.2)
     tidy(ax, "Two anchor shapes", grid=False)
     ax = axes[1]
-    ax.add_patch(plt.Rectangle((0, 0), 6, 4, facecolor="#f4f4f6", edgecolor=INK, lw=1.2))
+    ax.add_patch(plt.Rectangle((0, 0), 6, 4, facecolor="#efeee5", edgecolor=INK, lw=1.2))
     ax.add_patch(plt.Rectangle((2, 1.33), 2, 1.34, facecolor="none", edgecolor=INK, lw=1.2, ls=(0, (3, 2))))
     ax.add_patch(plt.Rectangle((2.6, 0.4), 0.8, 3.0, fill=False, edgecolor=BLUE, lw=2.6))
     ax.add_patch(plt.Rectangle((1.2, 1.4), 3.6, 1.2, fill=False, edgecolor=ORANGE, lw=2.6))
@@ -554,23 +554,23 @@ def anchor_boxes():
 
 def triplet():
     body = []
-    for k, (name, y, fill) in enumerate((("Anchor A", 30, LIGHT), ("Positive P", 120, "#e3f4ee"), ("Negative N", 210, "#fbeef2"))):
+    for k, (name, y, fill) in enumerate((("Anchor A", 30, LIGHT), ("Positive P", 120, "#e3f4ee"), ("Negative N", 210, "#e8d8ef"))):
         body += svg_box(10, y, 130, 50, name, fill=fill)
         body += svg_arrow(140, y + 25, 200, y + 25)
         body += svg_box(200, y, 170, 50, "same ConvNet", fill="#ffffff")
         body += svg_arrow(370, y + 25, 430, y + 25)
         label = ("f(A)", "f(P)", "f(N)")[k]
         body += svg_box(430, y, 90, 50, label, fill="#ffffff")
-    body.append(f'<rect x="580" y="20" width="400" height="250" rx="10" fill="#fafafa" stroke="{INK}" stroke-width="1.2"/>')
+    body.append(f'<rect x="580" y="20" width="400" height="250" rx="10" fill="#fbfaf4" stroke="{INK}" stroke-width="1.2"/>')
     pa, pp, pn = (700, 150), (760, 115), (880, 190)
     body.append(f'<circle cx="{pa[0]}" cy="{pa[1]}" r="95" fill="none" stroke="{GRAY}" stroke-width="1.4" stroke-dasharray="5 4"/>')
     body.append(f'<line x1="{pa[0]}" y1="{pa[1]}" x2="{pp[0]}" y2="{pp[1]}" stroke="{GREEN}" stroke-width="2.4"/>')
-    body.append(f'<line x1="{pa[0]}" y1="{pa[1]}" x2="{pn[0]}" y2="{pn[1]}" stroke="{MAROON}" stroke-width="2.4"/>')
-    for (x, y), color, name in ((pa, BLUE, "f(A)"), (pp, GREEN, "f(P)"), (pn, MAROON, "f(N)")):
+    body.append(f'<line x1="{pa[0]}" y1="{pa[1]}" x2="{pn[0]}" y2="{pn[1]}" stroke="{PURPLE}" stroke-width="2.4"/>')
+    for (x, y), color, name in ((pa, BLUE, "f(A)"), (pp, GREEN, "f(P)"), (pn, PURPLE, "f(N)")):
         body.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{color}"/>')
-        body.append(f'<text x="{x + 12}" y="{y - 10}" font-family="{FONT}" font-size="15" fill="#000">{name}</text>')
+        body.append(f'<text x="{x + 12}" y="{y - 10}" font-family="{FONT}" font-size="15" fill="{INK}">{name}</text>')
     body.append(f'<text x="780" y="255" font-family="{FONT}" font-size="14" fill="{INK}" text-anchor="middle">training pulls f(P) in and pushes f(N) out, by a margin α</text>')
-    body.append(f'<text x="780" y="45" font-family="{FONT}" font-size="15" font-weight="700" fill="#000" text-anchor="middle">encoding space</text>')
+    body.append(f'<text x="780" y="45" font-family="{FONT}" font-size="15" font-weight="700" fill="{INK}" text-anchor="middle">encoding space</text>')
     svg_doc(OUT / "triplet.svg", 1000, 290, "Triplet loss",
             "An anchor image, a positive image of the same person, and a negative image of another person go through the same ConvNet. In the space of encodings, the positive's encoding is close to the anchor's and the negative's is far away, outside a dashed circle.", body)
 

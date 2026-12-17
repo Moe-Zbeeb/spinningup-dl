@@ -54,7 +54,6 @@ html_favicon = "_static/img/icon.svg"
 html_baseurl = f"https://zbib.net/{github_repo}/"
 html_show_sourcelink = False
 html_copy_source = False
-html_scaled_image_link = False
 html_context = {
     "author": author,
     "github_user": github_user,

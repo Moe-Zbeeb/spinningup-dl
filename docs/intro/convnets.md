@@ -443,7 +443,7 @@ An **inception module** runs several branches in parallel on the same input and 
 :alt: The previous activation feeds four parallel branches: a 1 by 1 convolution with 64 filters; a 1 by 1 convolution with 96 filters followed by a 3 by 3 convolution with 128; a 1 by 1 convolution with 16 followed by a 5 by 5 convolution with 32; and a 3 by 3 max pool followed by a 1 by 1 convolution with 32. The outputs are concatenated into 28 by 28 by 256.
 :width: 100%
 
-An inception module. The $1 \times 1$ convolutions in red keep the cost down.
+An inception module. The $1 \times 1$ convolutions in purple keep the cost down.
 ```
 
 - A $1 \times 1$ convolution on its own.

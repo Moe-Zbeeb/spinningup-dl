@@ -4,10 +4,10 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from style import BLUE, GRAY, GREEN, INK, MAROON, ORANGE, plt, save, setup, tidy
+from style import BLUE, GRAY, GREEN, INK, PURPLE, ORANGE, plt, save, setup, tidy
 
 OUT = pathlib.Path(__file__).resolve().parents[2] / "docs" / "_static" / "img" / "structuring_projects"
-FONT = "Lato, Helvetica Neue, Helvetica, Arial, sans-serif"
+FONT = "CMU Serif, Latin Modern Roman, Times New Roman, Times, serif"
 
 
 def human_level():
@@ -17,9 +17,9 @@ def human_level():
     fig, ax = plt.subplots(figsize=(7.4, 4))
     ax.plot(t, acc, color=BLUE, lw=2.6, label="model accuracy")
     ax.axhline(human, color=ORANGE, lw=1.8, ls=(0, (5, 3)))
-    ax.axhline(bayes, color=MAROON, lw=1.8, ls=(0, (2, 2)))
+    ax.axhline(bayes, color=PURPLE, lw=1.8, ls=(0, (2, 2)))
     ax.text(0.15, human - 0.045, "human-level performance", color=ORANGE, fontsize=12)
-    ax.text(0.15, bayes + 0.012, "best possible accuracy (Bayes optimal error)", color=MAROON, fontsize=12)
+    ax.text(0.15, bayes + 0.012, "best possible accuracy (Bayes optimal error)", color=PURPLE, fontsize=12)
     cross = t[np.argmax(acc >= human)]
     ax.axvline(cross, color=GRAY, lw=1, ls=(0, (1, 2)))
     ax.text(cross + 0.15, 0.45, "progress slows\nafter passing humans", fontsize=12)
@@ -35,11 +35,11 @@ def human_level():
 def error_gaps():
     levels = [("Human-level\nerror", 4.0), ("Training\nerror", 7.0), ("Training-dev\nerror", 10.0), ("Dev\nerror", 12.0), ("Test\nerror", 12.5)]
     gaps = ["avoidable bias", "variance", "data mismatch", "overfitting\nto the dev set"]
-    colors = [MAROON, BLUE, ORANGE, GREEN]
+    colors = [PURPLE, BLUE, ORANGE, GREEN]
     fig, ax = plt.subplots(figsize=(9, 4.4))
     xs = np.arange(len(levels))
     for x, (name, value) in zip(xs, levels):
-        ax.bar(x, value, width=0.55, color="#d7d8e0")
+        ax.bar(x, value, width=0.55, color="#d8d7ce")
         ax.text(x, value + 0.3, f"{value:g}%", ha="center", fontsize=13, color="#000000")
     for i, (gap, color) in enumerate(zip(gaps, colors)):
         lo, hi = levels[i][1], levels[i + 1][1]
@@ -89,7 +89,7 @@ def data_split():
         x = 0.0
         for name, size, frac_a in sets:
             w = widths[name]
-            ax.barh(0, w * frac_a, left=x, color=GRAY, height=0.6)
+            ax.barh(0, w * frac_a, left=x, color="#aaa99f", height=0.6)
             ax.barh(0, w * (1 - frac_a), left=x + w * frac_a, color=BLUE, height=0.6)
             ax.add_patch(plt.Rectangle((x, -0.3), w, 0.6, fill=False, edgecolor=INK, lw=1.4))
             label = f"{name}\n{size:g}k"
@@ -100,7 +100,7 @@ def data_split():
         ax.axis("off")
         ax.set_title(title, fontsize=14, fontweight="bold", color="#000000", loc="left")
     axes[0].text(10.2, -0.42, "", fontsize=1)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=GRAY), plt.Rectangle((0, 0), 1, 1, color=BLUE)]
+    handles = [plt.Rectangle((0, 0), 1, 1, color="#aaa99f"), plt.Rectangle((0, 0), 1, 1, color=BLUE)]
     fig.legend(handles, ["distribution A: 200k web images", "distribution B: 10k app images (the target)"], loc="lower center", ncol=2, fontsize=12, frameon=False, bbox_to_anchor=(0.5, -0.04))
     fig.tight_layout(h_pad=2.2, rect=(0, 0.06, 1, 1))
     save(fig, OUT / "data_split.svg")
@@ -140,8 +140,8 @@ def network_svg(path, title, desc, layers, width, height, x0, gap_x, gap_y, styl
 def transfer_learning():
     def styles(i):
         if i == 4:
-            return {"fill": "#ffffff", "stroke": MAROON, "edge": MAROON}
-        return {"fill": "#eef6fb", "stroke": INK, "edge": GRAY}
+            return {"fill": "#ffffff", "stroke": PURPLE, "edge": PURPLE}
+        return {"fill": "#e3edf6", "stroke": INK, "edge": GRAY}
 
     def extra(pos):
         x_last = pos[4][0][0]
@@ -151,7 +151,7 @@ def transfer_learning():
             f'<rect x="{x_first - 40}" y="40" width="{x_prev - x_first + 80}" height="330" rx="10" fill="none" stroke="{BLUE}" stroke-width="2" stroke-dasharray="6 4"/>',
             f'<text x="{(x_first + x_prev) / 2}" y="30" font-family="{FONT}" font-size="17" font-weight="700" fill="{BLUE}" text-anchor="middle">Pre-trained on task A (e.g. a million everyday photos)</text>',
             f'<text x="{(x_first + x_prev) / 2}" y="395" font-family="{FONT}" font-size="15" fill="{INK}" text-anchor="middle">small dataset: keep frozen · large dataset: fine-tune as well</text>',
-            f'<text x="{x_last}" y="30" font-family="{FONT}" font-size="17" font-weight="700" fill="{MAROON}" text-anchor="middle">New output layer</text>',
+            f'<text x="{x_last}" y="30" font-family="{FONT}" font-size="17" font-weight="700" fill="{PURPLE}" text-anchor="middle">New output layer</text>',
             f'<text x="{x_last}" y="395" font-family="{FONT}" font-size="15" fill="{INK}" text-anchor="middle">trained on task B (e.g. X-rays)</text>',
         ]
 
@@ -163,15 +163,15 @@ def transfer_learning():
 def multi_task():
     def styles(i):
         if i == 3:
-            return {"fill": "#ffffff", "stroke": MAROON, "edge": INK}
-        return {"fill": "#eef6fb", "stroke": INK, "edge": GRAY}
+            return {"fill": "#ffffff", "stroke": PURPLE, "edge": INK}
+        return {"fill": "#e3edf6", "stroke": INK, "edge": GRAY}
 
     def extra(pos):
         x_first, x_prev = pos[0][0][0], pos[2][0][0]
         return [
             f'<rect x="{x_first - 40}" y="22" width="{x_prev - x_first + 80}" height="350" rx="10" fill="none" stroke="{BLUE}" stroke-width="2" stroke-dasharray="6 4"/>',
             f'<text x="{(x_first + x_prev) / 2}" y="396" font-family="{FONT}" font-size="16" font-weight="700" fill="{BLUE}" text-anchor="middle">shared layers learn features useful for every task</text>',
-            f'<text x="{pos[3][0][0] + 40}" y="396" font-family="{FONT}" font-size="16" font-weight="700" fill="{MAROON}" text-anchor="middle">one sigmoid per task</text>',
+            f'<text x="{pos[3][0][0] + 40}" y="396" font-family="{FONT}" font-size="16" font-weight="700" fill="{PURPLE}" text-anchor="middle">one sigmoid per task</text>',
         ]
 
     network_svg(OUT / "multi_task.svg", "Multi-task learning",
@@ -181,10 +181,10 @@ def multi_task():
 
 
 def end_to_end():
-    def box(x, y, w, text, fill="#eef6fb", stroke=INK, bold=False):
+    def box(x, y, w, text, fill="#e3edf6", stroke=INK, bold=False):
         weight = ' font-weight="700"' if bold else ""
         return [f'<rect x="{x}" y="{y}" width="{w}" height="46" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="1.8"/>',
-                f'<text x="{x + w / 2}" y="{y + 29}" font-family="{FONT}" font-size="15"{weight} fill="#000" text-anchor="middle">{text}</text>']
+                f'<text x="{x + w / 2}" y="{y + 29}" font-family="{FONT}" font-size="15"{weight} fill="{INK}" text-anchor="middle">{text}</text>']
 
     def arrow(x1, x2, y):
         return [f'<line x1="{x1}" y1="{y}" x2="{x2 - 8}" y2="{y}" stroke="{INK}" stroke-width="1.8"/>',
@@ -194,17 +194,17 @@ def end_to_end():
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">',
              '<title id="t">A pipeline versus end-to-end learning for speech recognition</title>',
              '<desc id="d">Top: audio goes through hand-designed features, then phonemes, then words, then the transcript. Bottom: one neural network maps audio directly to the transcript.</desc>',
-             f'<text x="10" y="26" font-family="{FONT}" font-size="17" font-weight="700" fill="#000">Pipeline</text>',
-             f'<text x="10" y="156" font-family="{FONT}" font-size="17" font-weight="700" fill="#000">End-to-end</text>']
+             f'<text x="10" y="26" font-family="{FONT}" font-size="17" font-weight="700" fill="{INK}">Pipeline</text>',
+             f'<text x="10" y="156" font-family="{FONT}" font-size="17" font-weight="700" fill="{INK}">End-to-end</text>']
     xs = [10, 190, 370, 550, 730]
     names = ["audio", "features (MFCC)", "phonemes", "words", "transcript"]
     for i, (x, name) in enumerate(zip(xs, names)):
-        parts += box(x, 40, 150, name, fill="#ffffff" if i in (0, 4) else "#eef6fb")
+        parts += box(x, 40, 150, name, fill="#ffffff" if i in (0, 4) else "#e3edf6")
         if i < 4:
             parts += arrow(x + 150, xs[i + 1], 63)
     parts += box(10, 170, 150, "audio", fill="#ffffff")
     parts += arrow(160, 330, 193)
-    parts += box(330, 170, 230, "one neural network", fill="#fbeef2", stroke=MAROON, bold=True)
+    parts += box(330, 170, 230, "one neural network", fill="#e8d8ef", stroke=PURPLE, bold=True)
     parts += arrow(560, 730, 193)
     parts += box(730, 170, 150, "transcript", fill="#ffffff")
     parts.append("</svg>")

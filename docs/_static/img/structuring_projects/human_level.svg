@@ -41,7 +41,7 @@ z
    <g id="matplotlib.axis_1">
     <g id="text_1">
      <!-- time spent on the project -->
-     <g style="fill: #404452" transform="translate(152.215469 242.956875) scale(0.14 -0.14)">
+     <g style="fill: #23231f" transform="translate(152.215469 242.956875) scale(0.14 -0.14)">
       <defs>
        <path id="HelveticaNeue-74" d="M 1165 3309 
 L 1165 4301 
@@ -435,7 +435,7 @@ z
    <g id="matplotlib.axis_2">
     <g id="text_2">
      <!-- accuracy -->
-     <g style="fill: #404452" transform="translate(17.056875 146.598437) rotate(-90) scale(0.14 -0.14)">
+     <g style="fill: #23231f" transform="translate(17.056875 146.598437) rotate(-90) scale(0.14 -0.14)">
       <defs>
        <path id="HelveticaNeue-61" d="M 3341 13 
 Q 3200 -70 2950 -70 
@@ -601,46 +601,46 @@ L 376.710733 27.948373
 L 399.29009 27.125894 
 L 418.106222 26.591598 
 L 418.106222 26.591598 
-" clip-path="url(#p7edec424d7)" style="fill: none; stroke: #2e95d3; stroke-width: 2.6; stroke-linecap: square"/>
+" clip-path="url(#p7edec424d7)" style="fill: none; stroke: #153f88; stroke-width: 2.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 23.955313 41.76 
 L 436.875313 41.76 
-" clip-path="url(#p7edec424d7)" style="fill: none; stroke-dasharray: 9,5.4; stroke-dashoffset: 0; stroke: #e86c09; stroke-width: 1.8"/>
+" clip-path="url(#p7edec424d7)" style="fill: none; stroke-dasharray: 9,5.4; stroke-dashoffset: 0; stroke: #9c520c; stroke-width: 1.8"/>
    </g>
    <g id="line2d_3">
     <path d="M 23.955313 24.48 
 L 436.875313 24.48 
-" clip-path="url(#p7edec424d7)" style="fill: none; stroke-dasharray: 3.6,3.6; stroke-dashoffset: 0; stroke: #840132; stroke-width: 1.8"/>
+" clip-path="url(#p7edec424d7)" style="fill: none; stroke-dasharray: 3.6,3.6; stroke-dashoffset: 0; stroke: #823c80; stroke-width: 1.8"/>
    </g>
    <g id="line2d_4">
     <path d="M 243.116201 228.96 
 L 243.116201 7.2 
-" clip-path="url(#p7edec424d7)" style="fill: none; stroke-dasharray: 1,2; stroke-dashoffset: 0; stroke: #8e8ea0"/>
+" clip-path="url(#p7edec424d7)" style="fill: none; stroke-dasharray: 1,2; stroke-dashoffset: 0; stroke: #595950"/>
    </g>
    <g id="patch_3">
     <path d="M 23.955313 228.96 
 L 23.955313 7.2 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
     <path d="M 436.875313 228.96 
 L 436.875313 7.2 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
     <path d="M 23.955313 228.96 
 L 436.875313 228.96 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
     <path d="M 23.955313 7.2 
 L 436.875313 7.2 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_3">
     <!-- human-level performance -->
-    <g style="fill: #e86c09" transform="translate(48.355131 54.72) scale(0.12 -0.12)">
+    <g style="fill: #9c520c" transform="translate(48.355131 54.72) scale(0.12 -0.12)">
      <defs>
       <path id="HelveticaNeue-2d" d="M 320 2035 
 L 320 1523 
@@ -718,7 +718,7 @@ z
    </g>
    <g id="text_4">
     <!-- best possible accuracy (Bayes optimal error) -->
-    <g style="fill: #840132" transform="translate(48.355131 21.024) scale(0.12 -0.12)">
+    <g style="fill: #823c80" transform="translate(48.355131 21.024) scale(0.12 -0.12)">
      <defs>
       <path id="HelveticaNeue-62" d="M 429 4570 
 L 429 0 
@@ -884,7 +884,7 @@ z
    </g>
    <g id="text_5">
     <!-- progress slows -->
-    <g style="fill: #404452" transform="translate(248.746928 158.454) scale(0.12 -0.12)">
+    <g style="fill: #23231f" transform="translate(248.746928 158.454) scale(0.12 -0.12)">
      <defs>
       <path id="HelveticaNeue-67" d="M 3264 282 
 L 3264 3309 
@@ -976,7 +976,7 @@ z
      <use xlink:href="#HelveticaNeue-73" transform="translate(624.099869 0)"/>
     </g>
     <!-- after passing humans -->
-    <g style="fill: #404452" transform="translate(248.746928 171.36) scale(0.12 -0.12)">
+    <g style="fill: #23231f" transform="translate(248.746928 171.36) scale(0.12 -0.12)">
      <use xlink:href="#HelveticaNeue-61"/>
      <use xlink:href="#HelveticaNeue-66" transform="translate(53.699997 0)"/>
      <use xlink:href="#HelveticaNeue-74" transform="translate(83.299988 0)"/>

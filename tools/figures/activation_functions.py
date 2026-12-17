@@ -6,9 +6,9 @@ matplotlib.use("svg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-BLUE = "#2e95d3"
-INK = "#404452"
-GRID = "#e4e4e8"
+BLUE = "#153f88"
+INK = "#23231f"
+GRID = "#d9d8cf"
 
 plt.rcParams.update({
     "svg.fonttype": "path",

@@ -3,14 +3,14 @@ import matplotlib
 matplotlib.use("svg")
 import matplotlib.pyplot as plt
 
-BLUE = "#2e95d3"
-INK = "#404452"
-GRID = "#e4e4e8"
-MAROON = "#840132"
-ORANGE = "#e86c09"
-GREEN = "#10a37f"
-GRAY = "#8e8ea0"
-SERIES = [BLUE, MAROON, ORANGE, GREEN]
+BLUE = "#153f88"
+INK = "#23231f"
+GRID = "#d9d8cf"
+PURPLE = "#823c80"
+ORANGE = "#9c520c"
+GREEN = "#246b4b"
+GRAY = "#595950"
+SERIES = [BLUE, PURPLE, ORANGE, GREEN]
 
 
 def setup():

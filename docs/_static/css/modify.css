@@ -221,6 +221,19 @@ figure { margin: 1.5em 0; padding: 0; }
 figcaption { text-align: center; text-wrap: pretty; }
 figcaption p { margin: .45em 0 0; }
 figcaption, aside.footnote { font-size: .9em; }
+figure a.image-reference { cursor: zoom-in; }
+
+#acknowledgements {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1em;
+}
+
+#acknowledgements > :not(figure) { grid-column: 1 / -1; margin: 0 0 .85em; }
+#acknowledgements figure { margin: 0 0 1.5em; }
+#acknowledgements img { width: 90%; filter: grayscale(1); mix-blend-mode: multiply; }
+#acknowledgements figcaption { padding: 0; font-size: .83em; line-height: 1.35; color: var(--muted); }
+#acknowledgements figcaption strong { display: block; font-size: 1.08em; color: var(--ink); }
 
 table.docutils {
   border-block: 1px solid var(--ink);
@@ -262,7 +275,12 @@ ul.search li p.context { margin: .3em 0 .6em; color: var(--ink); }
   .reading table { display: block; overflow-x: auto; overflow-wrap: normal; }
   .credits { flex-direction: column; }
   .attribution { text-align: center; }
-  .reading figure img { width: 100% !important; }
+  .reading figure img[style] { width: 100% !important; }
+}
+
+@media (max-width: 660px) {
+  #acknowledgements { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #acknowledgements img { max-width: 150px; }
 }
 
 @media print {

@@ -46,7 +46,7 @@ iVBORw0KGgoAAAANSUhEUgAAA5UAAADHCAYAAACJBneyAAEAAElEQVR4nJz96XYkW5KlByoAw+DTHSMi
    <g id="matplotlib.axis_2">
     <g id="text_1">
      <!-- frequency -->
-     <g style="fill: #404452" transform="translate(30.228125 123.099268) rotate(-90) scale(0.14 -0.14)">
+     <g style="fill: #23231f" transform="translate(30.228125 123.099268) rotate(-90) scale(0.14 -0.14)">
       <defs>
        <path id="HelveticaNeue-66" d="M 634 2829 
 L 634 0 
@@ -281,26 +281,26 @@ z
    <g id="patch_3">
     <path d="M 37.126563 177.015723 
 L 37.126563 7.2 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
     <path d="M 696.96 177.015723 
 L 696.96 7.2 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
     <path d="M 37.126563 177.015723 
 L 696.96 177.015723 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
     <path d="M 37.126563 7.2 
 L 696.96 7.2 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_2">
     <!-- another word -->
-    <g style="fill: #404452" transform="translate(141.446766 26.711259) scale(0.11 -0.11)">
+    <g style="fill: #23231f" transform="translate(141.446766 26.711259) scale(0.11 -0.11)">
      <defs>
       <path id="HelveticaNeue-61" d="M 3341 13 
 Q 3200 -70 2950 -70 
@@ -526,7 +526,7 @@ z
    </g>
    <g id="text_3">
     <!-- trigger word -->
-    <g style="fill: #840132" transform="translate(329.884061 26.578915) scale(0.11 -0.11)">
+    <g style="fill: #823c80" transform="translate(329.884061 26.578915) scale(0.11 -0.11)">
      <defs>
       <path id="HelveticaNeue-69" d="M 986 3904 
 L 986 4570 
@@ -612,7 +612,7 @@ z
    </g>
    <g id="text_4">
     <!-- trigger word -->
-    <g style="fill: #840132" transform="translate(540.20597 26.578915) scale(0.11 -0.11)">
+    <g style="fill: #823c80" transform="translate(540.20597 26.578915) scale(0.11 -0.11)">
      <use xlink:href="#HelveticaNeue-74"/>
      <use xlink:href="#HelveticaNeue-72" transform="translate(31.499985 0)"/>
      <use xlink:href="#HelveticaNeue-69" transform="translate(64.799973 0)"/>
@@ -2243,16 +2243,16 @@ L 38.776146 -29.46881
 L 38.776146 -29.46881 
 L 37.951354 -29.46881 
 z
-" style="stroke: #840132; stroke-opacity: 0.6"/>
+" style="stroke: #823c80; stroke-opacity: 0.6"/>
     </defs>
     <g clip-path="url(#p135e957d38)">
-     <use xlink:href="#mdda53bdeb3" x="0" y="286.56" style="fill: #840132; fill-opacity: 0.6; stroke: #840132; stroke-opacity: 0.6"/>
+     <use xlink:href="#mdda53bdeb3" x="0" y="286.56" style="fill: #823c80; fill-opacity: 0.6; stroke: #823c80; stroke-opacity: 0.6"/>
     </g>
    </g>
    <g id="matplotlib.axis_3">
     <g id="text_5">
      <!-- time -->
-     <g style="fill: #404452" transform="translate(353.554063 276.601562) scale(0.14 -0.14)">
+     <g style="fill: #23231f" transform="translate(353.554063 276.601562) scale(0.14 -0.14)">
       <defs>
        <path id="HelveticaNeue-6d" d="M 410 3309 
 L 410 0 
@@ -2306,15 +2306,15 @@ z
       <defs>
        <path id="mec24195f4a" d="M 0 0 
 L -3 0 
-" style="stroke: #404452; stroke-width: 0.8"/>
+" style="stroke: #23231f; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#mec24195f4a" x="37.126563" y="257.09119" style="fill: #404452; stroke: #404452; stroke-width: 0.8"/>
+       <use xlink:href="#mec24195f4a" x="37.126563" y="257.09119" style="fill: #23231f; stroke: #23231f; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
       <!-- 0 -->
-      <g style="fill: #404452" transform="translate(23.955313 261.375565) scale(0.12 -0.12)">
+      <g style="fill: #23231f" transform="translate(23.955313 261.375565) scale(0.12 -0.12)">
        <defs>
         <path id="HelveticaNeue-30" d="M 845 2234 
 Q 845 2400 848 2601 
@@ -2373,12 +2373,12 @@ z
     <g id="ytick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#mec24195f4a" x="37.126563" y="201.956215" style="fill: #404452; stroke: #404452; stroke-width: 0.8"/>
+       <use xlink:href="#mec24195f4a" x="37.126563" y="201.956215" style="fill: #23231f; stroke: #23231f; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
       <!-- 1 -->
-      <g style="fill: #404452" transform="translate(23.955313 206.24059) scale(0.12 -0.12)">
+      <g style="fill: #23231f" transform="translate(23.955313 206.24059) scale(0.12 -0.12)">
        <defs>
         <path id="HelveticaNeue-31" d="M 2278 0 
 L 2278 4538 
@@ -2400,7 +2400,7 @@ z
     </g>
     <g id="text_8">
      <!-- label -->
-     <g style="fill: #404452" transform="translate(17.196875 238.787861) rotate(-90) scale(0.14 -0.14)">
+     <g style="fill: #23231f" transform="translate(17.196875 238.787861) rotate(-90) scale(0.14 -0.14)">
       <defs>
        <path id="HelveticaNeue-6c" d="M 442 4570 
 L 442 0 
@@ -2463,22 +2463,22 @@ z
    <g id="patch_8">
     <path d="M 37.126563 262.604687 
 L 37.126563 185.415723 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_9">
     <path d="M 696.96 262.604687 
 L 696.96 185.415723 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_10">
     <path d="M 37.126563 262.604687 
 L 696.96 262.604687 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_11">
     <path d="M 37.126563 185.415723 
 L 696.96 185.415723 
-" style="fill: none; stroke: #404452; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+" style="fill: none; stroke: #23231f; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
   </g>
  </g>

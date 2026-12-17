@@ -208,7 +208,7 @@ The site uses Sphinx's `basic` theme with the templates in `docs/_templates/`. K
 
 The Chapters link in the top navigation points to the numbered Introduction to Deep Learning list. Its order follows the `intro/` entries in `docs/index.md`. The other sections appear in the homepage directory. The footer contains the Edit on GitHub link.
 
-Diagrams and plots use a white or transparent background with `#2e95d3` for the thing being discussed, `#404452` for everything else, and `#eeedee` for fills.
+Use the palette in `tools/figures/style.py` on a white or transparent background. Draw the main series in blue (`#153f88`) and text in dark ink (`#23231f`). Use purple, orange and green for additional series. Keep color references in captions and legends consistent.
 
 To change the style guide's example figure, edit `tools/banner.py` and run `python3 tools/banner.py docs/_static/img/banner.svg`.
 

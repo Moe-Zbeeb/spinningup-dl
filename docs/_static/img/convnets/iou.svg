@@ -35,7 +35,7 @@ L 200.4 45.84
 L 200.4 161.76 
 L 45.84 161.76 
 z
-" clip-path="url(#p6e9fa4aa41)" style="fill: #2e95d3; opacity: 0.18; stroke: #2e95d3; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#p6e9fa4aa41)" style="fill: #153f88; opacity: 0.18; stroke: #153f88; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 123.12 84.48 
@@ -43,7 +43,7 @@ L 277.68 84.48
 L 277.68 239.04 
 L 123.12 239.04 
 z
-" clip-path="url(#p6e9fa4aa41)" style="fill: #e86c09; opacity: 0.18; stroke: #e86c09; stroke-width: 2.4; stroke-linejoin: miter"/>
+" clip-path="url(#p6e9fa4aa41)" style="fill: #9c520c; opacity: 0.18; stroke: #9c520c; stroke-width: 2.4; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 123.12 84.48 
@@ -51,11 +51,11 @@ L 200.4 84.48
 L 200.4 161.76 
 L 123.12 161.76 
 z
-" clip-path="url(#p6e9fa4aa41)" style="fill: #840132; opacity: 0.55; stroke: #840132; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p6e9fa4aa41)" style="fill: #823c80; opacity: 0.55; stroke: #823c80; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- prediction -->
-    <g style="fill: #2e95d3" transform="translate(53.568 154.87275) scale(0.12 -0.12)">
+    <g style="fill: #153f88" transform="translate(53.568 154.87275) scale(0.12 -0.12)">
      <defs>
       <path id="HelveticaNeue-70" d="M 429 3309 
 L 429 -1261 
@@ -335,7 +335,7 @@ z
      <use xlink:href="#HelveticaNeue-6e" transform="translate(390.84993 0)"/>
     </g>
     <!-- area 12 -->
-    <g style="fill: #2e95d3" transform="translate(53.568 167.519625) scale(0.12 -0.12)">
+    <g style="fill: #153f88" transform="translate(53.568 167.519625) scale(0.12 -0.12)">
      <defs>
       <path id="HelveticaNeue-61" d="M 3341 13 
 Q 3200 -70 2950 -70 
@@ -459,7 +459,7 @@ z
    </g>
    <g id="text_2">
     <!-- ground truth -->
-    <g style="fill: #e86c09" transform="translate(208.128 232.15275) scale(0.12 -0.12)">
+    <g style="fill: #9c520c" transform="translate(208.128 232.15275) scale(0.12 -0.12)">
      <defs>
       <path id="HelveticaNeue-67" d="M 3264 282 
 L 3264 3309 
@@ -580,7 +580,7 @@ z
      <use xlink:href="#HelveticaNeue-68" transform="translate(496.549881 0)"/>
     </g>
     <!-- area 16 -->
-    <g style="fill: #e86c09" transform="translate(208.128 244.944) scale(0.12 -0.12)">
+    <g style="fill: #9c520c" transform="translate(208.128 244.944) scale(0.12 -0.12)">
      <defs>
       <path id="HelveticaNeue-36" d="M 2650 3379 
 L 3194 3379 

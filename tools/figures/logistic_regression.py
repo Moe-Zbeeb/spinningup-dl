@@ -4,7 +4,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from style import BLUE, GRAY, INK, MAROON, plt, save, setup, tidy
+from style import BLUE, GRAY, INK, PURPLE, plt, save, setup, tidy
 
 OUT = pathlib.Path(__file__).resolve().parents[2] / "docs" / "_static" / "img" / "neural_networks"
 
@@ -37,7 +37,7 @@ def main():
     cs = ax.contourf(G1, G2, P, levels=np.linspace(0, 1, 11), cmap="RdBu_r", alpha=0.35)
     ax.contour(G1, G2, P, levels=[0.5], colors=INK, linewidths=2)
     ax.scatter(X[0, Y[0] == 0], X[1, Y[0] == 0], s=22, color=BLUE, label="$y = 0$", edgecolor="#ffffff", linewidth=0.5)
-    ax.scatter(X[0, Y[0] == 1], X[1, Y[0] == 1], s=22, color=MAROON, label="$y = 1$", edgecolor="#ffffff", linewidth=0.5)
+    ax.scatter(X[0, Y[0] == 1], X[1, Y[0] == 1], s=22, color=PURPLE, label="$y = 1$", edgecolor="#ffffff", linewidth=0.5)
     ax.set_xlabel("$x_1$")
     ax.set_ylabel("$x_2$")
     ax.set_aspect("equal")

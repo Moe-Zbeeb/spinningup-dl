@@ -4,7 +4,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from style import BLUE, GRAY, GREEN, INK, MAROON, ORANGE, SERIES, plt, save, setup, tidy
+from style import BLUE, GRAY, GREEN, INK, PURPLE, ORANGE, SERIES, plt, save, setup, tidy
 
 OUT = pathlib.Path(__file__).resolve().parents[2] / "docs" / "_static" / "img" / "improving_networks"
 
@@ -61,7 +61,7 @@ def dropout_diagram():
         for c, n in zip(cols, layers):
             top = 200 - (n - 1) * 58 / 2
             pos.append([(c, top + k * 58) for k in range(n)])
-        parts = [f'<text x="{x0 + 220}" y="34" font-family="Lato, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#000" text-anchor="middle">{title}</text>']
+        parts = [f'<text x="{x0 + 220}" y="34" font-family="CMU Serif, Latin Modern Roman, Times New Roman, Times, serif" font-size="20" font-weight="700" fill="{INK}" text-anchor="middle">{title}</text>']
         for i in range(len(layers) - 1):
             for a, (xa, ya) in enumerate(pos[i]):
                 for b, (xb, yb) in enumerate(pos[i + 1]):
@@ -74,7 +74,7 @@ def dropout_diagram():
             for k, (x, y) in enumerate(layer):
                 if (i, k) in dropped:
                     parts.append(f'<circle cx="{x}" cy="{y}" r="{R}" fill="#ffffff" stroke="{GRAY}" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 3"/>')
-                    parts.append(f'<path d="M{x - 9} {y - 9} L{x + 9} {y + 9} M{x + 9} {y - 9} L{x - 9} {y + 9}" stroke="{MAROON}" stroke-width="2.4" stroke-linecap="round"/>')
+                    parts.append(f'<path d="M{x - 9} {y - 9} L{x + 9} {y + 9} M{x + 9} {y - 9} L{x - 9} {y + 9}" stroke="{PURPLE}" stroke-width="2.4" stroke-linecap="round"/>')
                 else:
                     parts.append(f'<circle cx="{x}" cy="{y}" r="{R}" fill="#ffffff" stroke="{INK}" stroke-width="2.2"/>')
         return parts
@@ -114,7 +114,7 @@ def early_stopping():
     best = int(np.argmin(dev))
     fig, ax = plt.subplots(figsize=(7.2, 4))
     ax.plot(it, tr, color=BLUE, lw=2.4, label="training cost")
-    ax.plot(it, dev, color=MAROON, lw=2.4, label="dev cost")
+    ax.plot(it, dev, color=PURPLE, lw=2.4, label="dev cost")
     ax.axvline(it[best], color=INK, lw=1.2, ls=(0, (4, 3)))
     ax.text(it[best] * 1.15, 0.72, "stop here", fontsize=12)
     ax.set_xscale("log")
@@ -152,7 +152,7 @@ def normalization_contours():
         levels = np.geomspace(J[J > 0].min() * 40, J.max(), 9)
         ax.contour(W1, W2, J, levels=levels, colors=GRAY, linewidths=1)
         ax.plot(path[:, 0], path[:, 1], color=BLUE, lw=2, marker="o", ms=4)
-        ax.plot(0, 0, marker="*", ms=14, color=MAROON)
+        ax.plot(0, 0, marker="*", ms=14, color=PURPLE)
         ax.set_xlim(-lim, lim)
         ax.set_ylim(-lim, lim)
         ax.set_aspect("equal")
@@ -169,7 +169,7 @@ def vanishing_exploding():
     n, L = 100, 50
     a0 = rng.standard_normal((n, 64))
     fig, ax = plt.subplots(figsize=(7.2, 4))
-    for scale, color in zip((1.2, 1.0, 0.8), (MAROON, BLUE, ORANGE)):
+    for scale, color in zip((1.2, 1.0, 0.8), (PURPLE, BLUE, ORANGE)):
         a = a0.copy()
         norms = [np.sqrt(np.mean(a ** 2))]
         for _ in range(L):
@@ -198,7 +198,7 @@ def minibatch_costs():
         return float(-np.mean(y * np.log(q + 1e-12) + (1 - y) * np.log(1 - q + 1e-12)))
 
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.6), sharey=True)
-    for ax, (size, lr, color, title) in zip(axes, ((m, 0.5, BLUE, f"Batch (size {m})"), (64, 0.5, ORANGE, "Mini-batch (size 64)"), (1, 0.05, MAROON, "Stochastic (size 1)"))):
+    for ax, (size, lr, color, title) in zip(axes, ((m, 0.5, BLUE, f"Batch (size {m})"), (64, 0.5, ORANGE, "Mini-batch (size 64)"), (1, 0.05, PURPLE, "Stochastic (size 1)"))):
         w, b = np.zeros(n), 0.0
         costs = []
         order = rng.permutation(m)
@@ -237,14 +237,14 @@ def ewma():
     fig, axes = plt.subplots(1, 2, figsize=(12, 4), sharey=True)
     ax = axes[0]
     ax.scatter(days, temp, s=10, color=GRAY, label="daily temperature")
-    for beta, color in ((0.5, ORANGE), (0.9, BLUE), (0.98, MAROON)):
+    for beta, color in ((0.5, ORANGE), (0.9, BLUE), (0.98, PURPLE)):
         ax.plot(days, average(beta), color=color, lw=2.2, label=fr"$\beta = {beta}$, about {round(1 / (1 - beta))} days")
     ax.set_xlabel("day")
     ax.legend(loc="lower center", fontsize=11)
     tidy(ax, "Larger β averages over more days")
     ax = axes[1]
     ax.scatter(days, temp, s=10, color=GRAY)
-    ax.plot(days, average(0.98), color=MAROON, lw=2.2, label="without bias correction")
+    ax.plot(days, average(0.98), color=PURPLE, lw=2.2, label="without bias correction")
     ax.plot(days, average(0.98, correct=True), color=GREEN, lw=2.2, label="with bias correction")
     ax.set_xlabel("day")
     ax.legend(loc="lower center", fontsize=11)
@@ -297,7 +297,7 @@ def optimizer_paths(names, filename):
         finals[name] = float(np.linalg.norm(path[-1]))
         ax.contour(W1, W2, J, levels=np.geomspace(0.5, J.max(), 9), colors=GRAY, linewidths=1)
         ax.plot(path[:, 0], path[:, 1], color=BLUE, lw=2, marker="o", ms=3.5)
-        ax.plot(0, 0, marker="*", ms=14, color=MAROON)
+        ax.plot(0, 0, marker="*", ms=14, color=PURPLE)
         ax.set_xlim(-lim, lim / 2)
         ax.set_ylim(-4, 4)
         ax.set_xlabel(r"$w$")
@@ -313,7 +313,7 @@ def lr_decay():
     a0 = 0.2
     fig, ax = plt.subplots(figsize=(7.2, 4))
     ax.plot(epochs, a0 / (1 + 0.2 * epochs), color=BLUE, lw=2.4, label=r"$\alpha_0 / (1 + 0.2\,t)$")
-    ax.plot(epochs, a0 * 0.95 ** epochs, color=MAROON, lw=2.4, label=r"$0.95^{t}\,\alpha_0$")
+    ax.plot(epochs, a0 * 0.95 ** epochs, color=PURPLE, lw=2.4, label=r"$0.95^{t}\,\alpha_0$")
     ax.plot(epochs[1:], a0 / np.sqrt(epochs[1:]), color=ORANGE, lw=2.4, label=r"$\alpha_0 / \sqrt{t}$")
     ax.step(epochs, a0 * 0.5 ** (epochs // 10), where="post", color=GREEN, lw=2.4, label="staircase: halve every 10 epochs")
     ax.set_xlabel(r"epoch $t$")
@@ -331,7 +331,7 @@ def saddle_point():
     for i, (title, Z) in enumerate((("Local minimum", X ** 2 + Y ** 2), ("Saddle point", X ** 2 - Y ** 2))):
         ax = fig.add_subplot(1, 2, i + 1, projection="3d")
         ax.plot_surface(X, Y, Z, cmap="Blues", linewidth=0, antialiased=True, alpha=0.9, rstride=2, cstride=2)
-        ax.scatter([0], [0], [0], color=MAROON, s=60, depthshade=False)
+        ax.scatter([0], [0], [0], color=PURPLE, s=60, depthshade=False)
         ax.set_title(title, fontsize=15, fontweight="bold", color="#000000")
         ax.set_xticks([])
         ax.set_yticks([])
@@ -356,9 +356,9 @@ def grid_vs_random():
     rand_pts = rng.uniform(0.04, 0.96, (9, 2))
     for ax, pts, title in zip(axes, (grid_pts, rand_pts), ("Grid search", "Random search")):
         ax.imshow(score, origin="lower", extent=(0, 1, 0, 1), cmap="Blues", alpha=0.65, aspect="auto")
-        ax.scatter(pts[:, 0], pts[:, 1], s=60, color=MAROON, zorder=3)
+        ax.scatter(pts[:, 0], pts[:, 1], s=60, color=PURPLE, zorder=3)
         for a in pts[:, 0]:
-            ax.plot([a, a], [-0.07, -0.02], color=MAROON, lw=2, clip_on=False)
+            ax.plot([a, a], [-0.07, -0.02], color=PURPLE, lw=2, clip_on=False)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
         ax.set_xticks([])
@@ -400,7 +400,7 @@ def softmax_figure():
     hard = (z == z.max()).astype(float)
     labels = ["class 1", "class 2", "class 3", "class 4"]
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
-    for ax, values, title, color in zip(axes, (z, soft, hard), (r"Scores $z^{[L]}$", "Softmax", "Hardmax"), (GRAY, BLUE, MAROON)):
+    for ax, values, title, color in zip(axes, (z, soft, hard), (r"Scores $z^{[L]}$", "Softmax", "Hardmax"), (GRAY, BLUE, PURPLE)):
         bars = ax.bar(labels, values, color=color, width=0.6)
         for bar, v in zip(bars, values):
             ax.text(bar.get_x() + bar.get_width() / 2, v + (0.08 if v >= 0 else -0.3) * (3 if title.startswith("Scores") else 0.35), f"{v:.2f}" if not title.startswith("Scores") else f"{v:.0f}", ha="center", fontsize=12)
