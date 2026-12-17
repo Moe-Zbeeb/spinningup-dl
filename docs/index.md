@@ -1,9 +1,6 @@
-# Welcome to Spinning Up in Deep Learning!
+# Spinning Up in Deep Learning
 
-```{image} _static/img/banner.svg
-:alt: An abstract illustration of a deep network: a pixel image of a digit passes through stacks of convolutional feature maps and a fully connected network to a set of output probabilities, under a falling training curve.
-:width: 100%
-```
+A five-part introduction to deep learning, from logistic regression to convolutional networks and sequence models.
 
 ```{toctree}
 :maxdepth: 2

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 40" shape-rendering="crispEdges" fill="#23231f">
+  <title>Spinning Up Research</title>
+  <defs>
+    <pattern id="shade" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1v1H0zM1 1h1v1H1z"/>
+    </pattern>
+  </defs>
+  <path d="M10 0h25v1h2v1h2v1h1v17h-1v2h-2v1h-3v1h-1v1h7v1h2v1h1v6h-3v1H5v-8h2v-1h6v-1h-3v-1H8V2h1V1h1z"/>
+  <path fill="#fbfaf4" d="M10 1h22v1h1v20H9V2h1zM33 1h2v1h2v1h2v16h-1v2h-2v1h-2V2h-1zM14 23h17v2H14zM7 26h32v1h2v5h-2v1H6v-6h1z"/>
+  <path fill="url(#shade)" d="M34 2h3v1h2v16h-1v2h-2v1h-2zM14 23h17v2H14zM38 27h4v5h-4z"/>
+  <path d="M13 3h16v1h1v1h1v12h-1v1h-1v1H13v-1h-1v-1h-1V5h1V4h1zM28 20h3v1h-3zM35 6h1v8h-1zM37 7h1v7h-1zM6 27h32v6h-1v-5H6zM8 29h2v2H8zM12 30h8v1h-8zM24 29h11v1H24zM31 31h3v1h-3z"/>
+  <path fill="#fbfaf4" d="M15 7h2v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-2v-2h1v-1h1v-2h-1V9h-1zM21 13h6v2h-6z"/>
+  <path d="M43 29h3v1h1v1h1v2h-1v1h-2v1h2v1h1v1h1v3h-9v-4h1v-1h3v-2h2v-1h1v-1h-2v-1h-2zM4 34h30v1h1v1h1v1h1v3H1v-3h1v-1h1v-1h1z"/>
+  <path fill="#fbfaf4" d="M5 35h28v1h1v1h1v1H3v-1h1v-1h1zM42 36h1v1h1v-1h2v1h1v2h-6v-2h1z"/>
+  <path d="M6 36h2v1H6zM9 36h2v1H9zM12 36h2v1h-2zM15 36h2v1h-2zM18 36h2v1h-2zM21 36h2v1h-2zM24 36h2v1h-2zM28 36h1v1h-1zM30 36h2v1h-2zM11 38h14v1H11z"/>
+  <path fill="url(#shade)" d="M3 38h33v1H3z"/>
+</svg>

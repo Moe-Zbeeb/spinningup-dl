@@ -41,7 +41,7 @@ The site's Installation, Models, Running Experiments, Experiment Outputs, and Pl
 
 Each page is one Markdown file. Most pages currently hold a "Coming soon" box: open the file, replace the box with the content, and push.
 
-- `docs/index.md` controls the landing page and the sidebar order.
+- `docs/index.md` controls the homepage lists and the order of the Previous and Next links. The Chapters link takes readers to the five parts of Introduction to Deep Learning.
 - `docs/etc/style-guide.md` shows every element a page can use (math, callout boxes, code, tables, figures, footnotes). Copy from it.
 - `templates/` holds the shape every page and section follows: `part.md`, `section.md`, `model.md`, and `placeholder.md`.
 - `AGENTS.md` is the brief for AI coding agents (Claude Code, Codex, Cursor and others): how to turn notes into a section, and the house style that keeps the site reading like Spinning Up. `CLAUDE.md` points Claude Code at it.
@@ -53,19 +53,21 @@ Each page is one Markdown file. Most pages currently hold a "Coming soon" box: o
 ```
 docs/
   conf.py               site configuration
-  index.md              landing page and sidebar
+  index.md              homepage and reading order
   user/                 User Documentation
+  background/           Background
   intro/                Introduction to Deep Learning
   resources/            Resources
   models/               Models Docs
   etc/                  Acknowledgements, About, element reference
-  _static/css/modify.css  all styling, ported from Spinning Up
+  _static/css/modify.css  shared styles from Spinning Up Research
+  _static/fonts/        Computer Modern Unicode Serif
   _static/img/          images
-  _templates/           breadcrumbs and footer line
+  _templates/           page layout, homepage and footer
 spinup_dl/              companion code: models, runner, logger, plotting
 tests/                  tests for the companion code
 templates/              page and section templates
-tools/                  template checker, and sources for the logo and banner
+tools/                  template checker, screenshots and figure sources
 AGENTS.md               instructions for AI coding agents
 .github/workflows/      build and deploy to GitHub Pages
 .claude/skills/         the add-content guide
@@ -77,4 +79,4 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site 
 
 ## Credits
 
-Named after and modelled on [Spinning Up in Deep RL](https://spinningup.openai.com/) by Joshua Achiam (OpenAI, MIT License). The course follows the topics of Andrew Ng's Deep Learning Specialization; see the Acknowledgements page for full credits. The stylesheet is a port of Spinning Up's; the name and logo are AUB Frontier AI Fellows.
+Named after and modelled on [Spinning Up in Deep RL](https://spinningup.openai.com/) by Joshua Achiam (OpenAI, MIT License). The course follows the topics of Andrew Ng's Deep Learning Specialization. The original stylesheet was adapted from OpenAI's Spinning Up. The current site shares its design with [Spinning Up Research](https://zbib.net/Spinning-up-research/). See the [Acknowledgements](docs/etc/acknowledgements.md) for the full AUB Frontier AI Fellows credits.

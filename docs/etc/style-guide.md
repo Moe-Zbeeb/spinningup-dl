@@ -8,13 +8,13 @@ orphan: true
 :depth: 2
 ```
 
-This page shows every element a content page can use, written the way it should appear in a real page. Open its source next to the rendered page and copy what you need. It is not linked from the sidebar.
+This page shows every element a content page can use, written the way it should appear in a real page. Open its source next to the rendered page and copy what you need. It is not linked from the homepage.
 
 Like every content page on Spinning Up, it opens with a table of contents.
 
 ## Text
 
-Body text is set in Lato at 16px with a 24px line height, the same as OpenAI's Spinning Up. Use **bold** for a term at the point where it is defined, *italics* for emphasis, and `inline code` for anything a reader would type: a function such as `torch.nn.Linear`, a shape such as `(batch, features)`, or a file name.
+Body text is set in Computer Modern Unicode Serif. Use **bold** for a term at the point where it is defined, *italics* for emphasis, and `inline code` for anything a reader would type, such as `torch.nn.Linear`, a shape like `(batch, features)`, or a file name.
 
 Links to other pages are written with relative paths, like this one to [Part 1](../intro/neural_networks.md). External links look the same: [PyTorch documentation](https://pytorch.org/docs/).
 
@@ -68,7 +68,7 @@ $$
 Subtracting the same constant from every score leaves the output unchanged.
 ```
 
-An optional derivation that the main text can skip goes in a sidebar. On a wide screen it sits in the right margin, outside the text column. Place it at the top of its section and start its title with "(Optional)".
+Use the `{sidebar}` directive for an optional derivation. On a wide screen the note sits in the right margin, outside the text column. Place it at the top of its section and start its title with "(Optional)".
 
 ```{sidebar} (Optional) Deriving the Softmax Shift
 Subtracting $c$ from every score multiplies the numerator and the denominator by the same factor $e^{-c}$:
@@ -78,7 +78,7 @@ $$
 $$
 ```
 
-The text runs at full width beside it. On a narrower screen, the sidebar is a full-width box above the text instead.
+The text runs at full width beside it. On a narrower screen, the note appears inline above the text.
 
 ```{note}
 Notes are asides: useful, but the page reads fine without them.

@@ -1,0 +1,51 @@
+{% extends "!layout.html" %}
+{% set home = '' if pagename == root_doc else pathto(root_doc) %}
+{% set repository = 'https://github.com/' ~ github_user ~ '/' ~ github_repo %}
+
+{% block htmltitle %}
+{% if pagename == root_doc %}<title>{{ project|e }}</title>{% else %}{{ super() }}{% endif %}
+{% endblock %}
+
+{% block extrahead %}
+<link rel="preload" href="{{ pathto('_static/fonts/cmu-regular.woff2', 1) }}" as="font" type="font/woff2" crossorigin>
+{% if guide_description %}<meta name="description" content="{{ guide_description|e }}">{% endif %}
+{% endblock %}
+
+{% block header %}
+<a class="skip" href="#guide-content">Skip to content</a>
+<header class="masthead">
+  <nav aria-label="Main">
+    {% if pagename == root_doc %}
+    <a href="{{ pathto('user/introduction') }}">Introduction</a>
+    {% else %}
+    <a class="home" href="{{ home }}"><img src="{{ logo_url }}" alt="" width="40" height="32">{{ project|e }}</a>
+    {% endif %}
+    <a href="{{ home }}#chapters">Chapters</a>
+    <a href="{{ home }}#resources">Resources</a>
+    <a href="{{ repository }}">GitHub</a>
+  </nav>
+  {% if pagename != 'search' %}
+  <form role="search" action="{{ pathto('search') }}" method="get">
+    <input type="search" name="q" placeholder="Search" aria-label="Search the guide" aria-keyshortcuts="/">
+    <kbd aria-hidden="true">/</kbd>
+  </form>
+  {% endif %}
+</header>
+{% endblock %}
+
+{% block relbar1 %}{% endblock %}
+{% block relbar2 %}{% endblock %}
+
+{% block content %}
+<main id="guide-content" role="main" tabindex="-1">
+  {% if pagename == root_doc %}
+    {% include "cover.html" %}
+  {% else %}
+    <div class="reading">{% block body %}{% endblock %}</div>
+  {% endif %}
+</main>
+{% endblock %}
+
+{% block footer %}
+{% include "footer.html" %}
+{% endblock %}

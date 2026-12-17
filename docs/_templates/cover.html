@@ -1,0 +1,41 @@
+{% macro directory(groups) %}
+<div class="directory">
+  {% for group in groups %}
+  <section{% if group.name == 'Resources' %} id="resources"{% endif %}>
+    <h2>{{ group.name|e }}</h2>
+    <ul>
+      {% for page in group.pages %}
+      <li><a href="{{ pathto(page.path) }}">{{ page.title|e }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+<div id="welcome-to-spinning-up-in-deep-learning">
+  <header class="title-page" id="spinning-up-in-deep-learning">
+    <img src="{{ logo_url }}" width="100" height="80" alt="">
+    <h1>{{ project|e }}</h1>
+    <a href="https://aub-faf.com/" rel="author">{{ author|e }}</a>
+    <p>{{ guide_description|e }}</p>
+  </header>
+  {% set parts = 'Introduction to Deep Learning' %}
+  {% set related = ['Background', 'Resources'] %}
+  <div class="contents-list">
+    <div>
+      {% for group in guide_groups if group.name == parts %}
+      <section id="chapters">
+        <h2>{{ group.name|e }}</h2>
+        <ol>
+          {% for page in group.pages %}
+          <li><a href="{{ pathto(page.path) }}">{{ page.title|e }}</a></li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endfor %}
+      {{ directory(guide_groups|selectattr('name', 'in', related)) }}
+    </div>
+    {{ directory(guide_groups|rejectattr('name', 'in', [parts] + related)) }}
+  </div>
+</div>

@@ -1,8 +1,17 @@
-{% extends "!footer.html" %}
-
-{% block extrafooter %}
-<p class="faf-footer-note">
-  A learning resource from <a href="https://aub-faf.com/">AUB Frontier AI Fellows</a>,
-  a research program at the American University of Beirut (MSFEA).
-</p>
-{% endblock %}
+<footer>
+  {% if pagename != root_doc and (prev or next) %}
+  <nav class="pager" aria-label="Guide pages">
+    {% if prev %}<a href="{{ prev.link|e }}" rel="prev" title="{{ prev.title|striptags|e }}">← Previous</a>{% endif %}
+    {% if 'id="table-of-contents"' in body %}<a href="#table-of-contents">Contents ↑</a>{% endif %}
+    {% if next %}<a href="{{ next.link|e }}" rel="next" title="{{ next.title|striptags|e }}">Next →</a>{% endif %}
+  </nav>
+  {% endif %}
+  <div class="credits">
+    <span>© {{ copyright|e }}</span>
+    <a href="https://zbib.net/Spinning-up-research/">Spinning Up Research</a>
+    {% if hasdoc(pagename) and page_source_suffix %}
+    <a href="{{ repository }}/edit/{{ github_version }}{{ conf_py_path }}{{ pagename }}{{ page_source_suffix }}">Edit on GitHub</a>
+    {% endif %}
+  </div>
+  <p class="attribution">A learning resource from <a href="https://aub-faf.com/">AUB Frontier AI Fellows</a>, a research program at the American University of Beirut (MSFEA).</p>
+</footer>

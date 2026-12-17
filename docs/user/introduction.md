@@ -35,4 +35,4 @@ These boxes hold the points worth stopping for: a definition you will need later
 
 ## Feedback
 
-If you find an error or something unclear, the "Edit on GitHub" link at the top of every page takes you to its source, where you can suggest a fix.
+If you find an error or something unclear, use the "Edit on GitHub" link in the page footer to suggest a fix.
