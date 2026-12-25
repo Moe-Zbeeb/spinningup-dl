@@ -30,10 +30,10 @@ The site is built with Sphinx and MyST and shares its page layout with [Spinning
 **Mohamad Bazzi** Lead Author
 ```
 
-```{figure} ../_static/img/authors/mohammad_hussein_karnib.png
-:alt: Portrait of Mohammad Hussein Karnib.
+```{figure} ../_static/img/authors/mohamad_hussein_karnib.png
+:alt: Portrait of Mohamad Hussein Karnib.
 
-**Mohammad Hussein Karnib** Author
+**Mohamad Hussein Karnib** Author
 ```
 
-Spinning Up in Deep Learning is written by Mohamad Zbib and Mohamad Bazzi, the lead authors, with Mohammad Hussein Karnib, as part of AUB Frontier AI Fellows, managed by Ammar Mohanna.
+Spinning Up in Deep Learning is written by Mohamad Zbib and Mohamad Bazzi, the lead authors, with Mohamad Hussein Karnib, as part of AUB Frontier AI Fellows, managed by Ammar Mohanna.
