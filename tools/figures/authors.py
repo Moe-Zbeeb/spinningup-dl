@@ -11,7 +11,7 @@ PEOPLE = [
     ("ammar_mohanna", "Ammar Mohanna", "AUB–FAF Manager", (150, 80, 1450, 1380)),
     ("mohamad_zbeeb", "Mohamad Zbib", "Lead Author", (100, 60, 700, 660)),
     ("mohamad_bazzi", "Mohamad Bazzi", "Lead Author", (56, 20, 456, 420)),
-    ("mohammad_hussein_karnib", "Mohammad Hussein Karnib", "Author", (230, 225, 750, 745)),
+    ("mohamad_hussein_karnib", "Mohamad Hussein Karnib", "Author", (200, 460, 860, 1120)),
 ]
 
 

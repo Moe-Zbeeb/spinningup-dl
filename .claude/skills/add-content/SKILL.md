@@ -38,7 +38,7 @@ Every unwritten page outside `docs/intro/` holds a single `Coming soon` box. Ope
 
 ### Fill in one section of an Introduction to Deep Learning part
 
-Each of the five parts in `docs/intro/` uses one `##` heading per topic. The page's table of contents follows those headings. Replace the relevant `*Coming soon.*` line using `templates/section.md` and use `###` for subsections. Leave the other headings as they are. When writing the first topic, add the part's opening paragraph under the `Coming soon` box as in `templates/part.md`. When the last topic is written, delete the box and add a final `## Recap` section.
+Each of the six parts in `docs/intro/` uses one `##` heading per topic. The page's table of contents follows those headings. Replace the relevant `*Coming soon.*` line using `templates/section.md` and use `###` for subsections. Leave the other headings as they are. When writing the first topic, add the part's opening paragraph under the `Coming soon` box as in `templates/part.md`. When the last topic is written, delete the box and add a final `## Recap` section.
 
 | Part | File |
 | --- | --- |
@@ -47,6 +47,7 @@ Each of the five parts in `docs/intro/` uses one `##` heading per topic. The pag
 | Part 3: Structuring Machine Learning Projects | `docs/intro/structuring_projects.md` |
 | Part 4: Convolutional Neural Networks | `docs/intro/convnets.md` |
 | Part 5: Sequence Models | `docs/intro/sequence_models.md` |
+| Part 6: Transformers | `docs/intro/transformers.md` |
 
 ### Add a new page to an existing section
 

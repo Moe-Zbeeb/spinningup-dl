@@ -10,7 +10,7 @@ Welcome to Spinning Up in Deep Learning! This is an educational resource produce
 
 The resource is organised the way OpenAI's [Spinning Up in Deep RL](https://spinningup.openai.com/) is, because that structure works. When complete it will contain:
 
-- a five-part [introduction](../intro/neural_networks.md) that goes from logistic regression to convolutional and sequence models,
+- a six-part [introduction](../intro/neural_networks.md) that goes from logistic regression to [Transformers](../intro/transformers.md),
 - an [essay](../resources/researcher.md) about growing into a deep learning research role,
 - a [curated list](../resources/keypapers.md) of important papers organised by topic,
 - and well-documented, standalone implementations of [key models](models.md).
@@ -23,7 +23,7 @@ There are excellent textbooks, courses, and papers on deep learning. What is har
 
 ## How to Use This Resource
 
-Start with the [Information Theory and Optimization Background](../background/information_theory.md), which introduces the ideas behind the cost functions used throughout the course. Then, if you are new to deep learning, read the five parts of the Introduction to Deep Learning in order, then pick a model from the Models Docs and work through its page with the code open beside it.
+Start with the [Information Theory and Optimization Background](../background/information_theory.md), which introduces the ideas behind the cost functions used throughout the course. Then, if you are new to deep learning, read the six parts of the Introduction to Deep Learning in order, then pick a model from the Models Docs and work through its page with the code open beside it.
 
 If you already train networks and want to move toward research, start with the essay for researchers and the key papers list, and use the model pages as references.
 

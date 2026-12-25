@@ -2,9 +2,11 @@
 
 Spinning Up in Deep Learning is inspired by Spinning Up in Deep RL, written by Joshua Achiam at OpenAI, from which it borrows its name, its structure, its teaching approach, and its original design.
 
-The course follows the topics of the Deep Learning Specialization by Andrew Ng, offered by DeepLearning.AI on Coursera.
+The first five parts follow the topics of the Deep Learning Specialization by Andrew Ng, offered by DeepLearning.AI on Coursera.
 
-It is also inspired by public notes from Amir Masoud Sefidian, Nathan Lambert, and Andrej Karpathy.
+We thank Jay Alammar for *The Illustrated Transformer* (2018). Part 6 uses his examples and reproduces his illustrations unchanged under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The original article is at `https://jalammar.github.io/illustrated-transformer/`.
+
+The course also draws on public notes from Amir Masoud Sefidian, Nathan Lambert, and Andrej Karpathy.
 
 The site is built with Sphinx and MyST and shares its page layout with [Spinning Up Research](https://zbib.net/Spinning-up-research/). Its figures are drawn with Matplotlib, and its code uses PyTorch.
 
@@ -28,10 +30,10 @@ The site is built with Sphinx and MyST and shares its page layout with [Spinning
 **Mohamad Bazzi** Lead Author
 ```
 
-```{figure} ../_static/img/authors/mohammad_hussein_karnib.png
-:alt: Portrait of Mohammad Hussein Karnib.
+```{figure} ../_static/img/authors/mohamad_hussein_karnib.png
+:alt: Portrait of Mohamad Hussein Karnib.
 
-**Mohammad Hussein Karnib** Author
+**Mohamad Hussein Karnib** Author
 ```
 
-Spinning Up in Deep Learning is written by Mohamad Zbib and Mohamad Bazzi, the lead authors, with Mohammad Hussein Karnib, as part of AUB Frontier AI Fellows, managed by Ammar Mohanna.
+Spinning Up in Deep Learning is written by Mohamad Zbib and Mohamad Bazzi, the lead authors, with Mohamad Hussein Karnib, as part of AUB Frontier AI Fellows, managed by Ammar Mohanna.

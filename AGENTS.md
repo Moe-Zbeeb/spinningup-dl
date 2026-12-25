@@ -36,7 +36,7 @@ make shot PAGE=intro/neural_networks
 
 The maintainer adds the course one piece at a time by handing over notes for a topic: pasted text, a PDF, photos, or LaTeX. Turn those notes into a section of the site that follows the template.
 
-1. **Find where it goes.** The five parts of the course are the files in `docs/intro/`, and the background page that students read first is `docs/background/information_theory.md`. Each topic is a `##` heading with `*Coming soon.*` under it. Match the notes to a heading. If no heading matches, ask the maintainer where the topic belongs before adding one.
+1. **Find where it goes.** The six parts of the course are the files in `docs/intro/`, and the background page that students read first is `docs/background/information_theory.md`. Each topic is a `##` heading with `*Coming soon.*` under it. Match the notes to a heading. If no heading matches, ask the maintainer where the topic belongs before adding one.
 2. **Read the template.** `templates/section.md` is a complete example of one topic. `docs/etc/style-guide.md` shows the syntax of every element.
 3. **Write the section.** Replace the `*Coming soon.*` line under the heading with the content. Leave the heading text and the other sections as they are.
 4. **Stay faithful to the notes.** Every definition, equation, example, and claim in the notes appears in the section, in the order the notes give them. A point the notes make twice appears once, where it fits best. Rewrite fragments into full sentences, fix typos, and group related points under `###` subsections.
@@ -113,6 +113,10 @@ The notes use plain-text shorthand. Typeset it as follows, on every page.
 | `Γu`, `Γf`, `Γo`, `Γr` | $\Gamma_u$, $\Gamma_f$, $\Gamma_o$, $\Gamma_r$ | The update, forget, output, and relevance gates |
 | `e_w`, `E`, `o_j` | $e_w$, $E$, $o_j$ | The embedding of word $w$, the embedding matrix, the one-hot vector of word $j$ |
 | `α<t,t'>`, `c<t>` | $\alpha^{\langle t, t' \rangle}$, $c^{\langle t \rangle}$ | Attention weight of output step $t$ on input step $t'$; the context, or for GRUs and LSTMs the memory cell |
+| `qi`, `ki`, `vi`, `dk` | $q_i$, $k_i$, $v_i$, $d_k$ | Query, key and value at position $i$, and the width of a query or key in one head |
+| `WQ`, `WK`, `WV`, `WO` | $W^Q$, $W^K$, $W^V$, $W^O$ | Learned projections for queries, keys, values and the combined output of the heads |
+| `Q`, `K`, `V`, `Aij`, `Mij` | $Q$, $K$, $V$, $A_{ij}$, $M_{ij}$ | One token per row. The attention weight and additive mask at query $i$ and key $j$ use the same indices |
+| `zi`, `Zh` | $z_i$, $Z_h$ | Output row at position $i$ in one head, and the whole output matrix of head $h$ |
 | `σ(z)`, `tanh(z)` | $\sigma(z)$, $\tanh(z)$ | The sigmoid and tanh activation functions |
 | `ReLU(z)`, `LReLU(z)` | $\mathrm{ReLU}(z)$, $\mathrm{LReLU}(z)$ | The ReLU and leaky ReLU activation functions |
 | `σ'(z)`, `ReLU'(z)` | $\sigma'(z)$, $\mathrm{ReLU}'(z)$ | The derivative of an activation function |

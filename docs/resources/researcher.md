@@ -12,7 +12,7 @@ You do not need to know everything before you start, but a few foundations make 
 
 - **Mathematics.** Linear algebra, calculus, and probability are the language of the field. You should be comfortable with matrix shapes and products, with the chain rule and gradients of functions of vectors, and with expectations, variances, and common distributions. A little optimization helps too. When a paper's equations feel opaque, the gap is almost always in one of these.
 - **Programming.** Fluent Python, and fluent PyTorch or a similar library. Fluent means that you can write a training loop from memory, inspect tensor shapes when something breaks, and read other people's research code without getting lost. Comfort with the command line, Git, and running jobs on a remote machine pays off quickly.
-- **The core ideas of deep learning.** The five parts of this course: how networks are trained, why they overfit, how to diagnose them, and the main architectures. You should be able to explain, without notes, what each piece of a standard model does and why it is there.
+- **The core ideas of deep learning.** The six parts of this course cover how networks are trained, why they overfit, how to diagnose them, and the main architectures. You should be able to explain, without notes, what each piece of a standard model does and why it is there.
 - **The habit of reading papers.** Start with the [Key Papers](keypapers.md) list. Reading a paper well takes several passes: first the abstract, figures, and conclusions, to learn what it claims; then the method, to learn how; and only then the details, if you need to reproduce it.
 
 If one of these is weak, strengthen it alongside the rest rather than waiting until it is perfect. Nothing builds understanding like using it.
