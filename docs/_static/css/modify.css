@@ -222,6 +222,8 @@ figcaption { text-align: center; text-wrap: pretty; }
 figcaption p { margin: .45em 0 0; }
 figcaption, aside.footnote { font-size: .9em; }
 figure a.image-reference { cursor: zoom-in; }
+#part-6-self-attention figure img,
+#part-7-transformers figure img { mix-blend-mode: multiply; }
 
 #acknowledgements {
   display: grid;
