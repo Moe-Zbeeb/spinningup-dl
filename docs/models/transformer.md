@@ -6,7 +6,7 @@
 
 ## Background
 
-The **Transformer** processes a sequence using [self-attention](../intro/self_attention.md) to pass information between positions. Where an RNN passes information along one step at a time, every position in a Transformer can look directly at every earlier position in a single layer. This makes long-range dependencies easier to learn, and lets the whole sequence be processed in parallel, which is why Transformers scale to the very large models behind today's language systems.
+The **Transformer** processes a sequence using [self-attention](../intro/transformers.md#self-attention) to pass information between positions. Where an RNN passes information along one step at a time, every position in a Transformer can look directly at every earlier position in a single layer. This makes long-range dependencies easier to learn, and lets the whole sequence be processed in parallel, which is why Transformers scale to the very large models behind today's language systems.
 
 The companion code implements a small [decoder-only Transformer](../intro/transformers.md#a-decoder-on-its-own), the design used by GPT-style language models, and trains it on the same character-level task as the [RNN](rnn.md), so the two can be compared directly.
 

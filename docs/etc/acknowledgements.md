@@ -4,7 +4,7 @@ Spinning Up in Deep Learning is inspired by Spinning Up in Deep RL, written by J
 
 The first five parts follow the topics of the Deep Learning Specialization by Andrew Ng, offered by DeepLearning.AI on Coursera.
 
-We thank Jay Alammar for *The Illustrated Transformer* (2018). Parts 6 and 7 use his examples and reproduce his illustrations unchanged under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The original article is at `https://jalammar.github.io/illustrated-transformer/`.
+We thank Jay Alammar for *The Illustrated Transformer* (2018). Part 6 uses his examples and reproduces his illustrations unchanged under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The original article is at `https://jalammar.github.io/illustrated-transformer/`.
 
 The course also draws on public notes from Amir Masoud Sefidian, Nathan Lambert, and Andrej Karpathy.
 

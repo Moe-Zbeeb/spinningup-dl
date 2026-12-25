@@ -41,7 +41,7 @@ The site's Installation, Models, Running Experiments, Experiment Outputs, and Pl
 
 Each page is one Markdown file. Most pages currently hold a "Coming soon" box: open the file, replace the box with the content, and push.
 
-- `docs/index.md` controls the homepage lists and the order of the Previous and Next links. The Chapters link takes readers to the seven parts of Introduction to Deep Learning.
+- `docs/index.md` controls the homepage lists and the order of the Previous and Next links. The Chapters link takes readers to the six parts of Introduction to Deep Learning.
 - `docs/etc/style-guide.md` shows every element a page can use (math, callout boxes, code, tables, figures, footnotes). Copy from it.
 - `templates/` holds the shape every page and section follows: `part.md`, `section.md`, `model.md`, and `placeholder.md`.
 - `AGENTS.md` is the brief for AI coding agents (Claude Code, Codex, Cursor and others): how to turn notes into a section, and the house style that keeps the site reading like Spinning Up. `CLAUDE.md` points Claude Code at it.
@@ -79,4 +79,4 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site 
 
 ## Credits
 
-Named after and modelled on [Spinning Up in Deep RL](https://spinningup.openai.com/) by Joshua Achiam (OpenAI, MIT License). The first five parts follow the topics of Andrew Ng's Deep Learning Specialization. Parts 6 and 7 use examples and original illustrations from Jay Alammar's *The Illustrated Transformer* (2018), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The original stylesheet was adapted from OpenAI's Spinning Up. The current site shares its design with [Spinning Up Research](https://zbib.net/Spinning-up-research/). See the [Acknowledgements](docs/etc/acknowledgements.md) for the full AUB Frontier AI Fellows credits.
+Named after and modelled on [Spinning Up in Deep RL](https://spinningup.openai.com/) by Joshua Achiam (OpenAI, MIT License). The first five parts follow the topics of Andrew Ng's Deep Learning Specialization. Part 6 uses examples and original illustrations from Jay Alammar's *The Illustrated Transformer* (2018), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The original stylesheet was adapted from OpenAI's Spinning Up. The current site shares its design with [Spinning Up Research](https://zbib.net/Spinning-up-research/). See the [Acknowledgements](docs/etc/acknowledgements.md) for the full AUB Frontier AI Fellows credits.
