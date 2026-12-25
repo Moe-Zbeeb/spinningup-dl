@@ -1,6 +1,6 @@
 # Spinning Up in Deep Learning
 
-A five-part introduction to deep learning, from logistic regression to convolutional networks and sequence models.
+A seven-part introduction to deep learning, from logistic regression to attention and Transformers.
 
 ```{toctree}
 :maxdepth: 2
@@ -30,6 +30,8 @@ intro/improving_networks
 intro/structuring_projects
 intro/convnets
 intro/sequence_models
+intro/self_attention
+intro/transformers
 ```
 
 ```{toctree}

@@ -28,7 +28,7 @@ These six models cover the main ideas of the [Introduction to Deep Learning](../
 - **The multilayer perceptron** is the network of [Part 1](../intro/neural_networks.md): forward propagation, backpropagation, and activation functions, with nothing else in the way. It is the baseline every other model is measured against.
 - **The ConvNets** put [Part 4](../intro/convnets.md) into practice. LeNet shows the classic pattern of convolution and pooling; the ResNet adds residual blocks and batch normalization, the ingredients of most modern vision networks.
 - **The recurrent networks** are the models of [Part 5](../intro/sequence_models.md). Training the same character-level language model with a plain RNN, a GRU, and an LSTM shows the difference that gating makes.
-- **The Transformer** solves the same language modeling task with attention instead of recurrence. It is the architecture behind today's large language models, so it is worth comparing directly with the RNNs.
+- **The Transformer** uses the [self-attention](../intro/self_attention.md) of Part 6 and the [causal mask](../intro/transformers.md#masked-self-attention) of Part 7 to solve the same language modeling task. It is the architecture behind today's large language models, so it is worth comparing directly with the RNNs.
 - **The variational autoencoder** and **the diffusion model** are generative: instead of labeling data, they learn to produce new data. They represent two different ideas, compressing data into a latent space and learning to reverse a noising process.
 
 The implementations favor clarity over speed. Each one is short enough to read in one sitting, and uses only plain PyTorch, so what you read on the model's page is what runs.
